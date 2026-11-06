@@ -1,0 +1,486 @@
+{
+ "surum": "2026-11-06",
+ "aciklama": "Dahili mevzuat verisinin dışa aktarımı (şablon)",
+ "mevzuat": [
+  {
+   "ad": "657 sayılı Devlet Memurları Kanunu — md. 124-131, 135 (Disiplin)",
+   "d": "◐",
+   "o": [
+    "md.125: ceza türleri ve fiiller (bu programdaki bent listesi)",
+    "md.127: soruşturmaya başlama 1 ay (uyarma/kınama/aylıktan kesme/kademe) — 6 ay (memurluktan çıkarma), öğrenme tarihinden; ceza verme için fiil tarihinden en geç 2 yıl",
+    "md.127/2, 7573 sayılı Kanun (RG 29.01.2026, 33152) m.3 ile değiştirilmiştir — yeni metni ve geçiş hükmünü mevzuat.gov.tr’den teyit ediniz",
+    "md.128: karar süresi (uyarma, kınama, aylıktan kesme: soruşturmanın tamamlanmasından itibaren 15 gün)",
+    "md.129-130: savunma hakkı; savunma için en az 7 gün; süresinde savunma vermeyen savunma hakkından vazgeçmiş sayılır",
+    "md.135: itiraz süresi 7 gün; tüm disiplin cezalarına karşı idari yargı yolu açık"
+   ]
+  },
+  {
+   "ad": "Devlet Memurları Disiplin Yönetmeliği (CK 3935, RG 30.04.2021/31470)",
+   "d": "✔",
+   "o": [
+    "m.28: soruşturma zorunlu; muhakkik veya teftiş/denetim/soruşturma görevlisi memur eliyle yapılır; muhakkik, soruşturulandan hiyerarşik olarak alt olamaz",
+    "m.29/1: muhakkik, savunma isteme ve ceza verme yetkisi hariç disiplin amirinin yetkilerini kullanır; evrak inceler, memurun ifadesini alır, bilgisine başvurulacak kişileri dinler",
+    "m.29/2: soruşturma konusu dışında yeni fiil tespit edilirse kendiliğinden soruşturma yapamaz; disiplin amirine yazılı bildirir",
+    "m.29/3: “Muhakkik Raporu” bölümleri: Giriş bilgileri / Maddi delil ve belgeler / İfade ve bilgisine başvurulanlar / Konuya ilişkin mevzuat / Değerlendirme ve kanaat; gizli yazıyla sunulur",
+    "m.29/4: dosya sayfa numaralı, dizi pusulalı; atıf yapılan belgelerin asıl veya onaylı örneği ekte",
+    "m.30: savunma soruşturmanın son aşamasında disiplin amirince istenir; iddialar, deliller, hukuki nitelendirme ve 125. madde bent/alt bendi belirtilir; en az 7 gün; vazgeçme ihtarı yazılır",
+    "m.31: karar süreleri (15 gün; kademe için dosya 15 gün içinde kurula, kurul 30 gün; çıkarma için YDK azami 6 ay)",
+    "m.32: zamanaşımı; m.33: tebliğ (15 gün / çıkarmada 7 gün); m.35: itiraz 7 gün",
+    "m.38: işleme konulmayacak ihbar/şikâyetler (konusuz/somut delilsiz, ad-soyad-imza-adres eksik vb.)"
+   ]
+  },
+  {
+   "ad": "MEB Disiplin Amirleri Yönetmeliği (RG 03.06.1991/20890)",
+   "d": "○",
+   "o": [
+    "Disiplin amirlerinin cetveli; DMDY geçici m.1 uyarınca kurumların yönetmeliklerini uyumlandırması öngörülmüştür — güncel/yürürlükteki MEB cetvelini teyit ediniz"
+   ]
+  },
+  {
+   "ad": "MEB Eğitim Müfettişleri Yönetmeliği (RG 01.03.2022/31765)",
+   "d": "◐",
+   "o": [
+    "Eğitim müfettişlerinin rehberlik, denetim, araştırma, inceleme, soruşturma ve ön inceleme görevleri; il MEM bünyesinde Eğitim Müfettişleri Başkanlığı",
+    "Görevlendirme (olur), çalışma usulleri ve rapor düzeni bakımından ilgili maddeleri ayrıca okuyunuz"
+   ]
+  },
+  {
+   "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
+   "d": "◐",
+   "o": [
+    "Görevle ilgili suç iddialarında ceza soruşturması öncesi soruşturma izni sistemi (ön inceleme)",
+    "md.7: izin kararı, suçun öğrenilmesinden itibaren ön inceleme dahil en geç 30 gün; zorunlu hâllerde 15 günü geçmemek üzere bir kez uzatılabilir",
+    "Disiplin soruşturması ile ceza soruşturması ayrı süreçlerdir; ceza şüphesi varsa ayrıca değerlendirilir (TCK m.279 / CMK m.158 bildirim yükümlülüğü)"
+   ]
+  },
+  {
+   "ad": "Anayasa m.129 — Savunma hakkı güvencesi",
+   "d": "✔",
+   "o": [
+    "Savunma hakkı tanınmadan disiplin cezası verilemez; savunma hakkının etkili kullanımı yargı denetimindedir"
+   ]
+  },
+  {
+   "ad": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+   "d": "◐",
+   "o": [
+    "İfade, tutanak ve deliller kişisel veri içerir; erişim sınırlandırılmalı, yedekler korunmalıdır. Bu program verileri yalnızca bu bilgisayarın tarayıcı belleğinde saklar."
+   ]
+  },
+  {
+   "ad": "7201 sayılı Tebligat Kanunu",
+   "d": "○",
+   "o": [
+    "Davet, savunma isteme ve karar tebligatlarında tebliğ/tebellüğ belgesi ve tarihlerinin dosyada bulunması süre hesabı açısından kritiktir"
+   ]
+  },
+  {
+   "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+   "d": "◐",
+   "o": [
+    "Disiplin cezasına karşı iptal davası: genel dava açma süresi 60 gün (tebliğden itibaren)"
+   ]
+  },
+  {
+   "ad": "MEB İnceleme-Soruşturma ve Ön İnceleme Rehberi (Teftiş Kurulu Yay. No:46, 2006)",
+   "d": "○",
+   "o": [
+    "Uygulama rehberi; güncel iç genelge/rehberleri ve il/ilçe düzeyindeki yazıları ayrıca kontrol ediniz"
+   ]
+  }
+ ],
+ "law125": [
+  {
+   "k": "A-a",
+   "t": "Verilen emir ve görevlerin tam ve zamanında yapılmasında, görev mahallinde kurumlarca belirlenen usul ve esasların yerine getirilmesinde, görevle ilgili resmi belge, araç ve gereçlerin korunması, kullanılması ve bakımında kayıtsızlık göstermek veya düzensiz davranmak",
+   "c": "A"
+  },
+  {
+   "k": "A-b",
+   "t": "Özürsüz veya izinsiz olarak göreve geç gelmek, erken ayrılmak, görev mahallini terketmek",
+   "c": "A"
+  },
+  {
+   "k": "A-c",
+   "t": "Kurumca belirlenen tasarruf tedbirlerine riayet etmemek",
+   "c": "A"
+  },
+  {
+   "k": "A-d",
+   "t": "Usulsüz müracaat veya şikayette bulunmak",
+   "c": "A"
+  },
+  {
+   "k": "A-e",
+   "t": "Devlet memuru vakarına yakışmayan tutum ve davranışta bulunmak",
+   "c": "A"
+  },
+  {
+   "k": "A-f",
+   "t": "Görevine veya iş sahiplerine karşı kayıtsızlık göstermek veya ilgisiz kalmak",
+   "c": "A"
+  },
+  {
+   "k": "A-g",
+   "t": "Belirlenen kılık ve kıyafet hükümlerine aykırı davranmak",
+   "c": "A"
+  },
+  {
+   "k": "A-h",
+   "t": "Görevin işbirliği içinde yapılması ilkesine aykırı davranışlarda bulunmak",
+   "c": "A"
+  },
+  {
+   "k": "B-a",
+   "t": "Verilen emir ve görevlerin tam ve zamanında yapılmasında, görev mahallinde kurumlarca belirlenen usul ve esasların yerine getirilmesinde, görevle ilgili resmi belge, araç ve gereçlerin korunması, kullanılması ve bakımında kusurlu davranmak",
+   "c": "B"
+  },
+  {
+   "k": "B-b",
+   "t": "Eşlerinin, reşit olmayan veya mahcur olan çocuklarının kazanç getiren sürekli faaliyetlerini belirlenen sürede kurumuna bildirmemek",
+   "c": "B"
+  },
+  {
+   "k": "B-c",
+   "t": "Görev sırasında amire hal ve hareketi ile saygısız davranmak",
+   "c": "B"
+  },
+  {
+   "k": "B-d",
+   "t": "Hizmet dışında Devlet memurunun itibar ve güven duygusunu sarsacak nitelikte davranışlarda bulunmak",
+   "c": "B"
+  },
+  {
+   "k": "B-e",
+   "t": "Devlete ait resmi araç, gereç ve benzeri eşyayı özel işlerinde kullanmak",
+   "c": "B"
+  },
+  {
+   "k": "B-f",
+   "t": "Devlete ait resmi belge, araç, gereç ve benzeri eşyayı kaybetmek",
+   "c": "B"
+  },
+  {
+   "k": "B-g",
+   "t": "İş arkadaşlarına, maiyetindeki personele ve iş sahiplerine kötü muamelede bulunmak",
+   "c": "B"
+  },
+  {
+   "k": "B-h",
+   "t": "İş arkadaşlarına ve iş sahiplerine söz veya hareketle sataşmak",
+   "c": "B"
+  },
+  {
+   "k": "B-ı",
+   "t": "Görev mahallinde genel ahlak ve edep dışı davranışlarda bulunmak ve bu tür yazı yazmak, işaret, resim ve benzeri şekiller çizmek ve yapmak",
+   "c": "B"
+  },
+  {
+   "k": "B-j",
+   "t": "Verilen emirlere itiraz etmek",
+   "c": "B"
+  },
+  {
+   "k": "B-k",
+   "t": "Borçlarını kasten ödemeyerek hakkında yasal yollara başvurulmasına neden olmak",
+   "c": "B"
+  },
+  {
+   "k": "B-l",
+   "t": "Kurumların huzur, sükün ve çalışma düzenini bozmak",
+   "c": "B"
+  },
+  {
+   "k": "B-m",
+   "t": "Yetkili olmadığı halde basına, haber ajanslarına veya radyo ve televizyon kurumlarına bilgi veya demeç vermek",
+   "c": "B"
+  },
+  {
+   "k": "C-a",
+   "t": "Kasıtlı olarak; verilen emir ve görevleri tam ve zamanında yapmamak, görev mahallinde kurumlarca belirlenen usul ve esasları yerine getirmemek, görevle ilgili resmi belge, araç ve gereçleri korumamak, bakımını yapmamak, hor kullanmak",
+   "c": "C"
+  },
+  {
+   "k": "C-b",
+   "t": "Özürsüz olarak bir veya iki gün göreve gelmemek",
+   "c": "C"
+  },
+  {
+   "k": "C-c",
+   "t": "Devlete ait resmi belge, araç, gereç ve benzerlerini özel menfaat sağlamak için kullanmak",
+   "c": "C"
+  },
+  {
+   "k": "C-d",
+   "t": "Görevle ilgili konularda yükümlü olduğu kişilere yalan ve yanlış beyanda bulunmak",
+   "c": "C"
+  },
+  {
+   "k": "C-e",
+   "t": "Görev sırasında amirine sözle saygısızlık etmek",
+   "c": "C"
+  },
+  {
+   "k": "C-f",
+   "t": "Görev yeri sınırları içerisinde herhangi bir yerin toplantı, tören ve benzeri amaçlarla izinsiz olarak kullanılmasına yardımcı olmak",
+   "c": "C"
+  },
+  {
+   "k": "C-ı",
+   "t": "Hizmet içinde Devlet memurunun itibar ve güven duygusunu sarsacak nitelikte davranışlarda bulunmak",
+   "c": "C"
+  },
+  {
+   "k": "D-a",
+   "t": "Göreve sarhoş gelmek, görev yerinde alkollü içki içmek",
+   "c": "D"
+  },
+  {
+   "k": "D-b",
+   "t": "Özürsüz ve kesintisiz 3-9 gün göreve gelmemek",
+   "c": "D"
+  },
+  {
+   "k": "D-c",
+   "t": "Görevi ile ilgili olarak her ne şekilde olursa olsun çıkar sağlamak",
+   "c": "D"
+  },
+  {
+   "k": "D-d",
+   "t": "Amirine veya maiyetindekilere karşı küçük düşürücü veya aşağılayıcı fiil ve hareketler yapmak",
+   "c": "D"
+  },
+  {
+   "k": "D-e",
+   "t": "Görev yeri sınırları içinde herhangi bir yeri toplantı, tören ve benzeri amaçlarla izinsiz kullanmak veya kullandırmak",
+   "c": "D"
+  },
+  {
+   "k": "D-f",
+   "t": "Gerçeğe aykırı rapor ve belge düzenlemek",
+   "c": "D"
+  },
+  {
+   "k": "D-h",
+   "t": "Ticaret yapmak veya Devlet memurlarına yasaklanan diğer kazanç getirici faaliyetlerde bulunmak",
+   "c": "D"
+  },
+  {
+   "k": "D-ı",
+   "t": "Görevin yerine getirilmesinde dil, ırk, cinsiyet, siyasi düşünce, felsefi inanç, din ve mezhep ayrımı yapmak, kişilerin yarar veya zararını hedef tutan davranışlarda bulunmak",
+   "c": "D"
+  },
+  {
+   "k": "D-j",
+   "t": "Belirlenen durum ve sürelerde mal bildiriminde bulunmamak",
+   "c": "D"
+  },
+  {
+   "k": "D-k",
+   "t": "Açıklanması yasaklanan bilgileri açıklamak",
+   "c": "D"
+  },
+  {
+   "k": "D-l",
+   "t": "Amirine, maiyetindekilere, iş arkadaşları veya iş sahiplerine hakarette bulunmak veya bunları tehdit etmek",
+   "c": "D"
+  },
+  {
+   "k": "D-m",
+   "t": "Diplomatik statüsünden yararlanmak suretiyle yurt dışında, haklı bir sebep göstermeksizin ödeme kabiliyetinin üstünde borçlanmak ve borçlarını ödemedeki tutum ve davranışlarıyla Devlet itibarını zedelemek veya zorunlu bir sebebe dayanmaksızın borcunu ödemeden yurda dönmek",
+   "c": "D"
+  },
+  {
+   "k": "D-n",
+   "t": "Verilen görev ve emirleri kasten yapmamak",
+   "c": "D"
+  },
+  {
+   "k": "D-o",
+   "t": "Herhangi bir siyasi parti yararına veya zararına fiilen faaliyette bulunmak",
+   "c": "D"
+  },
+  {
+   "k": "E-a",
+   "t": "İdeolojik veya siyasi amaçlarla kurumların huzur, sükün ve çalışma düzenini bozmak, boykot, işgal, kamu hizmetlerinin yürütülmesini engelleme, işi yavaşlatma ve grev gibi eylemlere katılmak veya bu amaçlarla toplu olarak göreve gelmemek, bunları tahrik ve teşvik etmek veya yardımda bulunmak",
+   "c": "E"
+  },
+  {
+   "k": "E-b",
+   "t": "Yasaklanmış her türlü yayını veya siyasi veya ideolojik amaçlı bildiri, afiş, pankart, bant ve benzerlerini basmak, çoğaltmak, dağıtmak veya bunları kurumların herhangi bir yerine asmak veya teşhir etmek",
+   "c": "E"
+  },
+  {
+   "k": "E-c",
+   "t": "Siyasi partiye girmek",
+   "c": "E"
+  },
+  {
+   "k": "E-d",
+   "t": "Özürsüz olarak bir yılda toplam 20 gün göreve gelmemek",
+   "c": "E"
+  },
+  {
+   "k": "E-e",
+   "t": "Savaş, olağanüstü hal veya genel afetlere ilişkin konularda amirlerin verdiği görev veya emirleri yapmamak",
+   "c": "E"
+  },
+  {
+   "k": "E-f",
+   "t": "Amirlerine, maiyetindekilere ve iş sahiplerine fiili tecavüzde bulunmak",
+   "c": "E"
+  },
+  {
+   "k": "E-g",
+   "t": "Memurluk sıfatı ile bağdaşmayacak nitelik ve derecede yüz kızartıcı ve utanç verici hareketlerde bulunmak",
+   "c": "E"
+  },
+  {
+   "k": "E-h",
+   "t": "Yetki almadan gizli bilgileri açıklamak",
+   "c": "E"
+  },
+  {
+   "k": "E-ı",
+   "t": "Siyasi ve ideolojik eylemlerden arananları görev mahallinde gizlemek",
+   "c": "E"
+  },
+  {
+   "k": "E-j",
+   "t": "Yurt dışında Devletin itibarını düşürecek veya görev haysiyetini zedeleyecek tutum ve davranışlarda bulunmak",
+   "c": "E"
+  },
+  {
+   "k": "E-k",
+   "t": "5816 sayılı Atatürk Aleyhine İşlenen Suçlar Hakkındaki Kanuna aykırı fiilleri işlemek",
+   "c": "E"
+  },
+  {
+   "k": "E-l",
+   "t": "Terör örgütleriyle eylem birliği içerisinde olmak, bu örgütlere yardım etmek, kamu imkân ve kaynaklarını bu örgütleri desteklemeye yönelik kullanmak ya da kullandırmak, bu örgütlerin propagandasını yapmak",
+   "c": "E"
+  }
+ ],
+ "kontrol": [
+  {
+   "g": "1) Hazırlık ve görevlendirme",
+   "i": [
+    [
+     "h1",
+     "Olur/soruşturma emrinin konusu, kapsamı ve süresi incelendi (DMDY m.28)"
+    ],
+    [
+     "h2",
+     "İhbar/şikâyet işleme konulabilirlik yönünden incelendi (ad-soyad-imza-adres, somut delil, daha önce sonuçlanmış konu — DMDY m.38)"
+    ],
+    [
+     "h3",
+     "Fiilin disiplin amirince öğrenildiği tarih tespit edildi; 1 ay / 6 ay başlama süresi kontrol edildi (657 m.127)"
+    ],
+    [
+     "h4",
+     "Fiil tarihi tespit edildi; 2 yıllık ceza verme süresi kontrol edildi"
+    ],
+    [
+     "h5",
+     "Tarafsızlık: olayın tarafı/yakını değilim; muhakkik ise soruşturulandan hiyerarşik olarak alt değilim (DMDY m.28/3)"
+    ],
+    [
+     "h6",
+     "Suç şüphesi değerlendirildi (4483 / TCK m.279 / CMK m.158) — gerekiyorsa disiplin amirine/makama bildirildi"
+    ]
+   ]
+  },
+  {
+   "g": "2) Soruşturmanın yürütülmesi",
+   "i": [
+    [
+     "s1",
+     "Soruşturma planı (kim, ne, hangi sırayla) hazırlandı"
+    ],
+    [
+     "s2",
+     "Gerekli belge ve bilgiler yazı ile istendi; asıl veya onaylı örnekleri alındı"
+    ],
+    [
+     "s3",
+     "Şikâyetçi / ihbar eden dinlendi"
+    ],
+    [
+     "s4",
+     "Tanıklar (soruşturulanın gösterdikleri ve bilgisi olabileceği kişiler dâhil) dinlendi (DMDY m.29/1)"
+    ],
+    [
+     "s5",
+     "Hakkında soruşturma yapılan memurun ifadesi alındı; isnatlar kendisine açıkça bildirildi"
+    ],
+    [
+     "s6",
+     "Her ifade tutanağında tarih, saat, yer, kimlik ve yazman bilgisi var; sayfalar paraflı, son sayfa imzalı"
+    ],
+    [
+     "s7",
+     "İfade vermekten/imzadan kaçınma halinde bu durum ve gerekçesi tutanağa yazıldı"
+    ],
+    [
+     "s8",
+     "İfadeler delillerle ve birbirleriyle karşılaştırıldı (çelişki analizi)"
+    ],
+    [
+     "s9",
+     "Soruşturma konusu dışı yeni fiil tespit edildiyse kendiliğinden soruşturulmadı, disiplin amirine yazılı bildirildi (DMDY m.29/2)"
+    ]
+   ]
+  },
+  {
+   "g": "3) Rapor",
+   "i": [
+    [
+     "r1",
+     "Rapor bölümleri tamam: Giriş / Maddi delil ve belgeler / İfade ve bilgisine başvurulanlar / Konuya ilişkin mevzuat / Değerlendirme ve kanaat (DMDY m.29/3)"
+    ],
+    [
+     "r2",
+     "Her fiil için 657 m.125 bent/alt bendi ve ceza türü belirtildi"
+    ],
+    [
+     "r3",
+     "Kusur, hafifletici/ağırlaştırıcı hâller, tekerrür ve ödül/başarı belgesi durumu değerlendirildi"
+    ],
+    [
+     "r4",
+     "Zamanaşımı değerlendirmesi rapora yansıtıldı"
+    ],
+    [
+     "r5",
+     "Atıf yapılan belgelerin asıl/onaylı örnekleri dosyada; sayfalar numaralı; dizi pusulası hazır (DMDY m.29/4)"
+    ],
+    [
+     "r6",
+     "Savunma müfettişçe alınmadı; savunmanın disiplin amirince istenmesi gerektiği raporda belirtildi (DMDY m.29/1, m.30/1)"
+    ],
+    [
+     "r7",
+     "Rapor gizli yazı ile görevlendiren makama sunuldu"
+    ]
+   ]
+  },
+  {
+   "g": "4) Süre ve teslim",
+   "i": [
+    [
+     "t1",
+     "Görevlendirme süresi yetmeyecekse, süre bitmeden gerekçeli ek süre talebi yapıldı"
+    ],
+    [
+     "t2",
+     "Ceza türüne göre yetkili merci belirtildi (A-C: disiplin amiri; D: disiplin kurulu teklifi; E: yüksek disiplin kurulu)"
+    ],
+    [
+     "t3",
+     "Dosyanın bir kopyası/yedeği güvenli şekilde saklandı; kişisel veri güvenliği sağlandı"
+    ]
+   ]
+  }
+ ]
+}
