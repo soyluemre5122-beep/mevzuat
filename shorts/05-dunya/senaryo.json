@@ -1,0 +1,14 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+16%",
+  "muzik": {"bpm": 108, "kok": [36, 32, 34, 31]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Dünya'yı boydan boya delip içine atlasan ne olurdu? Öbür taraftan çıkar mıydın?", "ara": 0.05},
+    {"id": "nokta", "metin": "Türkiye'den kazarsan, öbür uç Pasifik Okyanusu'dur. Diyelim ki tünelde hava yok, ısı da seni yakmıyor.", "ara": 0.05},
+    {"id": "dusus", "metin": "Atladığın an hızlanırsın. Kabuk, manto, çekirdek!", "ara": 0.05},
+    {"id": "merkez", "metin": "Merkezde hızın saatte otuz beş bin kilometre! Orada yer çekimi sıfır, ama duramazsın: öbür tarafa fırlarsın.", "ara": 0.05},
+    {"id": "cikis", "metin": "Otuz sekiz dakika sonra, öbür uçtan başını çıkarırsın. Tutunamazsan, geri düşersin!", "ara": 0.1},
+    {"id": "hava", "metin": "Peki tünelde hava olsaydı? Sadece merkeze varman, neredeyse iki yıl sürerdi!", "ara": 0.05},
+    {"id": "dongu", "metin": "Havasız tünelde ise sonsuza dek gidip gelirsin. Şimdi düşün:", "ara": 0.03}
+  ]
+}
