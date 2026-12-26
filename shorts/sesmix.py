@@ -11,8 +11,9 @@ def band(x, lo, hi):
     F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); F *= 1 / (1 + (f / hi) ** 4) * (1 - 1 / (1 + (f / max(lo, 1)) ** 4)); return np.fft.irfft(F, len(x))
 noise = lambda d: rng.standard_normal(int(d * SR))
 # müzik
-mus = np.zeros(N); beats = 4 * round(T * 118 / 60 / 4); q = T / beats; bars = beats // 4
+mus = np.zeros(N); mz = json.load(open(f"{ep}/senaryo.json")).get("muzik", {}); beats = 4 * round(T * mz.get("bpm", 118) / 60 / 4); q = T / beats; bars = beats // 4
 ch = [(45, [57, 60, 64, 67]), (41, [57, 60, 65, 69]), (48, [55, 60, 64, 67]), (43, [55, 59, 62, 67])]
+if "kok" in mz: ch = [(r, [r + 12, r + 15 if i < 2 else r + 16, r + 19, r + 24]) for i, r in enumerate(mz["kok"])]
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 def pluck(f, d, br): x = tt(d); return sum(np.sin(2 * np.pi * f * k * x) / k * np.exp(-x * (br + 3 * k)) for k in range(1, 7)) * np.minimum(1, x / .004)
 for br in range(bars):
@@ -29,13 +30,25 @@ def boom(g, t, d=.5, f0=46):
     x = tt(d); add(fx, (np.sin(2 * np.pi * (f0 * x + 5 * (1 - np.exp(-x / .035)))) * np.exp(-x * 5 / d) + .55 * band(noise(d), 60, 900) * np.exp(-x * 9 / d)) * np.minimum(1, x / .002), t, g)
 def whoosh(t, d, lo, hi, g, up=False):
     x = np.linspace(0, 1, int(d * SR)); e = x ** 2 * (1 - x) ** .4 * 2 if up else np.sin(np.pi * x) ** 1.3; add(fx, band(noise(d), lo, hi) * e, t, g)
-for t, big in M["atesler"]: boom(.42 if big else .20, t, .5 if big else .22)
-for s in Z["sahneler"][1:-1]: whoosh((s["a"] - .22) % T, .36, 500, 5000, .22)
-e = S["emme"]; whoosh(e["a"] + .8, e["b"] - e["a"] - .7, 900, 4500, .16)
-s = S["sikistirma"]; d = s["b"] - s["a"] - .8; x = tt(d); add(fx, np.sin(2 * np.pi * (70 * x + 150 * x ** 2 / (2 * d))) * (x / d) ** 1.5, s["a"] + .8, .11)
-c = M["tCak"]; x = tt(.16); add(fx, np.sign(np.sin(2 * np.pi * 95 * x)) * band(noise(.16), 1800, 9000) * np.exp(-x * 14), c - .1, .38)
-boom(.85, c + .03, 1.1, 38); boom(.55, M["tGaz"], .9, 42)
-z = S["egzoz"]; whoosh(z["a"] + .5, z["b"] - z["a"] - .4, 200, 1800, .26)
+if "efektler" in M:   # genel biçim: bölüm kendi efekt listesini verir
+    for e in M["efektler"]:
+        t, g, d, k = e["t"], e["g"], e.get("d", .3), e["tur"]
+        if k == "gecis": whoosh((t - .2) % T, .36, 500, 5000, g)
+        elif k == "patlama": boom(g, t, d, 36); add(fx, band(noise(d), 80, 2500) * np.exp(-tt(d) * 5), t, g * .5)
+        elif k == "palet": x = tt(.05); add(fx, band(noise(.05), 1500, 6000) * np.exp(-x * 90) + .4 * np.sin(2 * np.pi * 820 * x) * np.exp(-x * 80), t, g * (.8 + .4 * rng.random()))
+        elif k == "cinlama": x = tt(.7); add(fx, (np.sin(2 * np.pi * 1318 * x) + .5 * np.sin(2 * np.pi * 1976 * x)) * np.exp(-x * 7), t, g)
+        elif k == "vizilti": x = tt(d); add(fx, (np.sin(2 * np.pi * (420 * x + 25 * x ** 2)) + .4 * np.sin(2 * np.pi * (843 * x + 50 * x ** 2))) * np.sin(np.pi * x / d) ** .5, t, g)
+        elif k == "motor":
+            x = tt(d); f = 34 + 2 * np.sin(2 * np.pi * .4 * x); ph = 2 * np.pi * np.cumsum(f) / SR; y = sum(np.sin(ph * n + n) / n for n in (1, 2, 3, 4, 6)) * (.8 + .2 * np.sin(ph / 2)) + .5 * band(noise(d), 60, 420)
+            add(fx, y * np.minimum(1, np.minimum(x, d - x) / .06 + 1e-6), t, g * .3)
+else:
+    for t, big in M["atesler"]: boom(.42 if big else .20, t, .5 if big else .22)
+    for s in Z["sahneler"][1:-1]: whoosh((s["a"] - .22) % T, .36, 500, 5000, .22)
+    e = S["emme"]; whoosh(e["a"] + .8, e["b"] - e["a"] - .7, 900, 4500, .16)
+    s = S["sikistirma"]; d = s["b"] - s["a"] - .8; x = tt(d); add(fx, np.sin(2 * np.pi * (70 * x + 150 * x ** 2 / (2 * d))) * (x / d) ** 1.5, s["a"] + .8, .11)
+    c = M["tCak"]; x = tt(.16); add(fx, np.sign(np.sin(2 * np.pi * 95 * x)) * band(noise(.16), 1800, 9000) * np.exp(-x * 14), c - .1, .38)
+    boom(.85, c + .03, 1.1, 38); boom(.55, M["tGaz"], .9, 42)
+    z = S["egzoz"]; whoosh(z["a"] + .5, z["b"] - z["a"] - .4, 200, 1800, .26)
 # müziği konuşma altında kıs
 env = np.convolve(np.abs(v), np.ones(4800) / 4800, "same"); duck = 1 - .5 * np.clip(env / .05, 0, 1)
 v *= .16 / np.sqrt(np.mean(v[np.abs(v) > .01] ** 2))

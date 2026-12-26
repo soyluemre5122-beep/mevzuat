@@ -1,0 +1,14 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+16%",
+  "muzik": {"bpm": 104, "kok": [38, 38, 34, 36]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Altmış tonluk bu tank, yere arabandan daha az basınç uyguluyor. Nasıl mı?", "ara": 0.05},
+    {"id": "palet", "metin": "Sırrı palette. Araba dört küçük noktaya basar, tank ise metrelerce çeliğe yayılır.", "ara": 0.05},
+    {"id": "motor", "metin": "Arkadaki bin beş yüz beygirlik motor, bu dişli çarkı döndürür. Dişli de paleti çeker.", "ara": 0.05},
+    {"id": "yol", "metin": "Şu sarı parçaya bak: yere değince duruyor! Tank, kendi serdiği yolda yuvarlanıyor.", "ara": 0.05},
+    {"id": "donus", "metin": "Dönmek için bir paleti yavaşlatır. Paletler ters dönerse, olduğu yerde döner.", "ara": 0.05},
+    {"id": "namlu", "metin": "Peki namlu neden sallanmıyor? Jiroskop her sarsıntıyı ölçer, motorlar namluyu ters yöne iter. Gövde zıplar, namlu hedefte kalır.", "ara": 0.35},
+    {"id": "dongu", "metin": "İşte bu mühendislik sayesinde,", "ara": 0.03}
+  ]
+}
