@@ -1,0 +1,15 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+16%",
+  "muzik": {"bpm": 116, "kok": [33, 33, 29, 31]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Asansörün halatı koptu! Yere çakılır mısın? Büyük ihtimalle, hayır.", "ara": 0.1},
+    {"id": "halat", "metin": "Çünkü kabini tek halat değil, birkaç çelik halat taşır. Biri koparsa, kalanlar tutar.", "ara": 0.05},
+    {"id": "hepsi", "metin": "Peki ya hepsi birden koparsa? Kabin hızla düşer. Ama yukarıda bir bekçi var.", "ara": 0.05},
+    {"id": "regulator", "metin": "Hız regülatörü! Hız sınırı aşılınca ağırlıkları dışa savrulur ve kendi halatını kilitler.", "ara": 0.05},
+    {"id": "fren", "metin": "Kilitlenen halat, kabinin altındaki takozları çeker. Takozlar raylara kenetlenir, ve kabin durur!", "ara": 0.15},
+    {"id": "tampon", "metin": "En dipte de son çare var: tamponlar.", "ara": 0.05},
+    {"id": "otis", "metin": "Elisha Otis bunu bin sekiz yüz elli dörtte kanıtladı: Havadayken kendi halatını kestirdi!", "ara": 0.1},
+    {"id": "dongu", "metin": "Yani biri sana derse ki:", "ara": 0.03}
+  ]
+}
