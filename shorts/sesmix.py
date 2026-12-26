@@ -38,6 +38,9 @@ if "efektler" in M:   # genel biçim: bölüm kendi efekt listesini verir
         elif k == "palet": x = tt(.05); add(fx, band(noise(.05), 1500, 6000) * np.exp(-x * 90) + .4 * np.sin(2 * np.pi * 820 * x) * np.exp(-x * 80), t, g * (.8 + .4 * rng.random()))
         elif k == "cinlama": x = tt(.7); add(fx, (np.sin(2 * np.pi * 1318 * x) + .5 * np.sin(2 * np.pi * 1976 * x)) * np.exp(-x * 7), t, g)
         elif k == "vizilti": x = tt(d); add(fx, (np.sin(2 * np.pi * (420 * x + 25 * x ** 2)) + .4 * np.sin(2 * np.pi * (843 * x + 50 * x ** 2))) * np.sin(np.pi * x / d) ** .5, t, g)
+        elif k == "jet":
+            x = tt(d); y = band(noise(d), 70, 700) * 1.6 + band(noise(d), 700, 3200) * .5 + .05 * np.sin(2 * np.pi * 2350 * x)
+            add(fx, y * np.minimum(1, np.minimum(x, d - x) / .08 + 1e-6), t, g)
         elif k == "motor":
             x = tt(d); f = 34 + 2 * np.sin(2 * np.pi * .4 * x); ph = 2 * np.pi * np.cumsum(f) / SR; y = sum(np.sin(ph * n + n) / n for n in (1, 2, 3, 4, 6)) * (.8 + .2 * np.sin(ph / 2)) + .5 * band(noise(d), 60, 420)
             add(fx, y * np.minimum(1, np.minimum(x, d - x) / .06 + 1e-6), t, g * .3)
