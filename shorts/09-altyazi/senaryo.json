@@ -1,0 +1,16 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+15%",
+  "muzik": {"bpm": 110, "kok": [40, 45, 38, 43]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Aklından geçen her şey, başının üstünde altyazı olarak çıksa ne olurdu?", "ara": 0.35},
+    {"id": "sayi", "metin": "Bir araştırmaya göre, günde altı binden fazla düşünce. Hepsi herkese açık!", "ara": 0.35},
+    {"id": "kiz", "metin": "Kız istemede baba, memnun oldum der. Altyazı, öyle demez.", "ara": 0.9},
+    {"id": "patron", "metin": "Patron, fikirlere açığım der. Altyazısı, kapalıdır.", "ara": 0.9},
+    {"id": "bilim", "metin": "Düşünmemeye çalışsan? Daha kötü! Beynin, yasakladığın şeyi arayıp durur: Beyaz ayı etkisi.", "ara": 0.5},
+    {"id": "sessiz", "metin": "Bir hafta sonra, kimse kimseyle konuşmaz.", "ara": 0.4},
+    {"id": "lider", "metin": "Sadece bir kişinin altyazısı boştur. Ne kadar dürüst! Hemen lider seçilir.", "ara": 0.3},
+    {"id": "final", "metin": "Meğer altyazısı, geç yükleniyormuş.", "ara": 1.5},
+    {"id": "dongu", "metin": "Peki, senin", "ara": 0.02}
+  ]
+}

@@ -52,6 +52,7 @@ if "efektler" in M:   # genel biçim: bölüm kendi efekt listesini verir
             q = e.get("f", 1); L = .62 / q ** .5; x = tt(L); u = x / L; f0 = 560 * q * (.75 + .5 * np.sin(np.pi * u ** .7)) + 9 * np.sin(2 * np.pi * 6 * x); ph = 2 * np.pi * np.cumsum(f0) / SR
             y = sum(np.sin(ph * n) * (1 / n) * np.exp(-((n * 560 * q - 700 - 900 * np.sin(np.pi * u)) / 1100) ** 2) for n in range(1, 9)); add(fx, y * np.sin(np.pi * u) ** .6, t, g)
         elif k == "mir": x = tt(d); add(fx, band(noise(d), 60, 480) * (.5 + .5 * np.sin(2 * np.pi * 25 * x)) ** 2 * (.7 + .3 * np.sin(2 * np.pi * .8 * x)) * np.minimum(1, np.minimum(x, d - x) / .15 + 1e-6) * 2.2, t, g)
+        elif k == "baloncuk": x = tt(.09); add(fx, np.sin(2 * np.pi * (420 * x + 5200 * x ** 2)) * np.exp(-x * 32) * np.minimum(1, x / .003), t, g)
         elif k == "motor":
             x = tt(d); f = 34 + 2 * np.sin(2 * np.pi * .4 * x); ph = 2 * np.pi * np.cumsum(f) / SR; y = sum(np.sin(ph * n + n) / n for n in (1, 2, 3, 4, 6)) * (.8 + .2 * np.sin(ph / 2)) + .5 * band(noise(d), 60, 420)
             add(fx, y * np.minimum(1, np.minimum(x, d - x) / .06 + 1e-6), t, g * .3)
