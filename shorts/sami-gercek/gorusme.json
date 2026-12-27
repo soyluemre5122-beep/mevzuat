@@ -1,0 +1,13 @@
+{"ad": "gorusme",
+ "sesler": {"S": {"v": "tr-TR-AhmetNeural", "p": "+30Hz", "h": "+10%", "catal": 0.32}, "K": {"v": "tr-TR-EmelNeural", "p": "+0Hz", "h": "+12%"}},
+ "replik": [
+  {"k": "K", "m": "Kendinizden biraz bahseder misiniz?", "ara": 0.45},
+  {"k": "S", "m": "Martıyım. Daha ne anlatıyım?", "ara": 0.45},
+  {"k": "K", "m": "Beş yıl sonra kendinizi nerede görüyorsunuz?", "ara": 0.4},
+  {"k": "S", "m": "Simit nerdeyse orda.", "ara": 0.6},
+  {"k": "K", "m": "Takım çalışmasına yatkın mısınız?", "ara": 0.3},
+  {"k": "S", "m": "Bi simide kırk kişi dalıyoz. Daha ne olsun?", "ara": 0.5},
+  {"k": "K", "m": "Peki, maaş beklentiniz?", "ara": 0.35},
+  {"k": "S", "m": "Günde üç simit. Bayat olursa kavga çıkar!", "ara": 0.75},
+  {"k": "K", "m": "Biz sizi ararız.", "ara": 0.7},
+  {"k": "S", "m": "Arama. Ben camına gelirim.", "h": "-4%", "p": "+20Hz", "ara": 1.5}]}
