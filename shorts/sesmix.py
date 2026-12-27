@@ -24,7 +24,7 @@ for br in range(bars):
         continue
     for e in range(8): add(mus, pluck(hz(r - 0), .3, 5), (br * 4 + e * .5) * q, .30 if e % 2 == 0 else .2)
     for e, k in enumerate([0, 2, 1, 3, 2, 1, 3, 2]): add(mus, pluck(hz(c[k] + 12), .5, 6), (br * 4 + e * .5) * q, .075)
-    x = tt(4 * q); add(mus, sum(np.sin(2 * np.pi * hz(m) * x * (1 + d)) for m in c for d in (-.0015, .0015)) * np.sin(np.pi * x / x[-1]) ** .5, br * 4 * q, .016)
+    x = tt(4 * q); add(mus, sum(np.sin(2 * np.pi * hz(m) * x * (1 + d)) for m in c for d in (-.0015, .0015)) * np.maximum(0, np.sin(np.pi * x / x[-1])) ** .5, br * 4 * q, .016)
     for bt in range(4):
         x = tt(.22); add(mus, np.sin(2 * np.pi * (48 * x + 90 * .03 * (1 - np.exp(-x / .03)))) * np.exp(-x * 16), (br * 4 + bt) * q, .42)
         h = band(noise(.05), 6000, 16000) * np.exp(-tt(.05) * 90); add(mus, h, (br * 4 + bt + .5) * q, .11)
@@ -41,7 +41,7 @@ if "efektler" in M:   # genel biçim: bölüm kendi efekt listesini verir
         elif k == "patlama": boom(g, t, d, 36); add(fx, band(noise(d), 80, 2500) * np.exp(-tt(d) * 5), t, g * .5)
         elif k == "palet": x = tt(.05); add(fx, band(noise(.05), 1500, 6000) * np.exp(-x * 90) + .4 * np.sin(2 * np.pi * 820 * x) * np.exp(-x * 80), t, g * (.8 + .4 * rng.random()))
         elif k == "cinlama": x = tt(.7); add(fx, (np.sin(2 * np.pi * 1318 * x) + .5 * np.sin(2 * np.pi * 1976 * x)) * np.exp(-x * 7), t, g)
-        elif k == "vizilti": x = tt(d); add(fx, (np.sin(2 * np.pi * (420 * x + 25 * x ** 2)) + .4 * np.sin(2 * np.pi * (843 * x + 50 * x ** 2))) * np.sin(np.pi * x / d) ** .5, t, g)
+        elif k == "vizilti": x = tt(d); add(fx, (np.sin(2 * np.pi * (420 * x + 25 * x ** 2)) + .4 * np.sin(2 * np.pi * (843 * x + 50 * x ** 2))) * np.maximum(0, np.sin(np.pi * x / d)) ** .5, t, g)
         elif k == "jet":
             x = tt(d); y = band(noise(d), 70, 700) * 1.6 + band(noise(d), 700, 3200) * .5 + .05 * np.sin(2 * np.pi * 2350 * x)
             add(fx, y * np.minimum(1, np.minimum(x, d - x) / .08 + 1e-6), t, g)
@@ -54,13 +54,13 @@ if "efektler" in M:   # genel biçim: bölüm kendi efekt listesini verir
             for q in range(3): x = tt(.2); add(fx, np.sin(2 * np.pi * (78 * x + 1.2 * (1 - np.exp(-x * 30)))) * np.minimum(1, x / .012) * np.exp(-x * 14) + .3 * np.sin(2 * np.pi * 156 * x) * np.exp(-x * 20), t + q * .15, g)
         elif k == "miyav":   # f: ses perdesi çarpanı (küçük = dev kedi)
             q = e.get("f", 1); L = .62 / q ** .5; x = tt(L); u = x / L; f0 = 560 * q * (.75 + .5 * np.sin(np.pi * u ** .7)) + 9 * np.sin(2 * np.pi * 6 * x); ph = 2 * np.pi * np.cumsum(f0) / SR
-            y = sum(np.sin(ph * n) * (1 / n) * np.exp(-((n * 560 * q - 700 - 900 * np.sin(np.pi * u)) / 1100) ** 2) for n in range(1, 9)); add(fx, y * np.sin(np.pi * u) ** .6, t, g)
+            y = sum(np.sin(ph * n) * (1 / n) * np.exp(-((n * 560 * q - 700 - 900 * np.sin(np.pi * u)) / 1100) ** 2) for n in range(1, 9)); add(fx, y * np.maximum(0, np.sin(np.pi * u)) ** .6, t, g)
         elif k == "hik":   # kısa nefes çekişi + ses tellerinin küt diye kapanması; f: perde çarpanı
             q = e.get("f", 1); x = tt(.13); u = x / .13; ph = 2 * np.pi * np.cumsum(q * (250 + 330 * u ** 1.5)) / SR; y = sum(np.sin(ph * n) / n ** 1.1 for n in range(1, 7)) * u ** .8 + .5 * band(noise(.13), 900, 5000) * u; y *= np.minimum(1, (.13 - x) / .006)
             add(fx, y, t, g); x = tt(.07); add(fx, (np.sin(2 * np.pi * 150 * x) + .5 * band(noise(.07), 200, 2500)) * np.exp(-x * 60), t + .13, g * .9)
         elif k == "marti":   # martı çığlığı; f: perde çarpanı
             q = e.get("f", 1)
-            for i, L in enumerate((.34, .2, .2)): x = tt(L); u = x / L; f0 = q * (720 + 620 * np.sin(np.pi * u ** .6) - 180 * u); ph = 2 * np.pi * np.cumsum(f0) / SR; add(fx, sum(np.sin(ph * n + .6 * np.sin(ph * .5)) / n ** .9 for n in range(1, 6)) * np.sin(np.pi * u) ** .5, t + (0, .4, .66)[i], g)
+            for i, L in enumerate((.34, .2, .2)): x = tt(L); u = x / L; f0 = q * (720 + 620 * np.sin(np.pi * u ** .6) - 180 * u); ph = 2 * np.pi * np.cumsum(f0) / SR; add(fx, sum(np.sin(ph * n + .6 * np.sin(ph * .5)) / n ** .9 for n in range(1, 6)) * np.maximum(0, np.sin(np.pi * u)) ** .5, t + (0, .4, .66)[i], g)
         elif k == "duduk": x = tt(d); add(fx, sum(np.sin(2 * np.pi * h * x) * a for h, a in ((98, 1), (147, .7), (196, .5), (294, .3), (392, .15))) * np.minimum(1, np.minimum(x / .12, (d - x) / .3)), t, g)
         elif k == "mir": x = tt(d); add(fx, band(noise(d), 60, 480) * (.5 + .5 * np.sin(2 * np.pi * 25 * x)) ** 2 * (.7 + .3 * np.sin(2 * np.pi * .8 * x)) * np.minimum(1, np.minimum(x, d - x) / .15 + 1e-6) * 2.2, t, g)
         elif k == "baloncuk": x = tt(.09); add(fx, np.sin(2 * np.pi * (420 * x + 5200 * x ** 2)) * np.exp(-x * 32) * np.minimum(1, x / .003), t, g)
@@ -82,7 +82,7 @@ else:
 env = np.convolve(np.abs(v), np.ones(4800) / 4800, "same"); duck = 1 - .5 * np.clip(env / .05, 0, 1)
 v *= .16 / np.sqrt(np.mean(v[np.abs(v) > .01] ** 2))
 mix = v + mus * duck * .23 + fx * (.45 + .3 * duck)
-mix = np.tanh(mix * 1.1); print("tepe", np.abs(mix).max())
+mix = np.tanh(mix * 1.1); assert np.isfinite(mix).all(), "seste geçersiz örnek"; print("tepe", np.abs(mix).max())
 mix.astype(np.float32).tofile(f"{b}/mix.f32")
 src = ["-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", f"{b}/mix.f32"]
 r = subprocess.run(["ffmpeg", *src, "-af", "loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
