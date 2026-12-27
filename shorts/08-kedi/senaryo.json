@@ -1,0 +1,16 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+15%",
+  "muzik": {"bpm": 116, "kok": [41, 38, 34, 36]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Kedinin boyu her gün iki katına çıksa ne olurdu? Başta çok tatlı.", "ara": 0.05},
+    {"id": "araba", "metin": "Üç gün sonra, araba kadar.", "ara": 0.05},
+    {"id": "bina", "metin": "Yedi gün sonra, on katlı apartman kadar!", "ara": 0.05},
+    {"id": "bilim", "metin": "Ama boyu ikiye katlanınca, ağırlığı sekize, kemik gücü dörde katlanır. Yani ayakta duramaz, yığılıp yatar.", "ara": 0.05},
+    {"id": "zaten", "metin": "Gerçi kedi, zaten yatıyordu.", "ara": 0.1},
+    {"id": "everest", "metin": "On dört gün sonra, neredeyse Everest kadar.", "ara": 0.05},
+    {"id": "uzay", "metin": "Yirmi beş gün sonra, Dünya'dan büyük! Kendi yer çekimi onu yuvarlar: Tebrikler, artık bir gezegenin var.", "ara": 0.05},
+    {"id": "kutu", "metin": "Ama önüne bir kutu koyarsan, yine sığmaya çalışır!", "ara": 0.1},
+    {"id": "dongu", "metin": "Şimdi hayal et:", "ara": 0.03}
+  ]
+}
