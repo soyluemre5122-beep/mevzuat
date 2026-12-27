@@ -1,0 +1,13 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+16%",
+  "muzik": {"bpm": 112, "kok": [40, 36, 43, 38]},
+  "sahneler": [
+    {"id": "kanca", "metin": "KAAN yirmi metre boyunda, ama radarda küçücük görünsün diye tasarlandı. Peki nasıl?", "ara": 0.05},
+    {"id": "radar", "metin": "Radar dalga yollar, yankısını dinler. Düz yüzey yankıyı geri gönderir. KAAN'ın eğik kenarları ise dalgayı başka yöne saçar.", "ara": 0.05},
+    {"id": "yuva", "metin": "Kanat altındaki füze de yankı yapar. Bu yüzden füzeler gövdenin içinde saklanır, kapaklar sadece atışta açılır.", "ara": 0.1},
+    {"id": "motor", "metin": "Gücü iki jet motorundan alır. Art yakıcı, sıcak egzoza yeniden yakıt püskürtür. Hedef: ses hızının bir virgül sekiz katı!", "ara": 0.1},
+    {"id": "haber", "metin": "İlk kez iki bin yirmi dörtte uçtu. Yeni prototipi, yirmi dört Aralık iki bin yirmi altıda havalandı.", "ara": 0.08},
+    {"id": "dongu", "metin": "İşte Türkiye'nin savaş uçağı:", "ara": 0.03}
+  ]
+}

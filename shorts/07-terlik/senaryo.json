@@ -1,0 +1,14 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+15%",
+  "muzik": {"bpm": 112, "kok": [38, 34, 36, 33]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Annen sana terlik fırlattı. Ama ışık hızının yüzde doksan dokuzuyla!", "ara": 0.05},
+    {"id": "kac", "metin": "Kaçabilir misin? Hayır. Terlik sana, saniyenin altmış milyonda birinde ulaşır.", "ara": 0.05},
+    {"id": "kisa", "metin": "Üstelik bu hızda terlik kısalır: Yirmi sekiz santim, dört santime iner.", "ara": 0.05},
+    {"id": "hava", "metin": "Önündeki hava kaçmaya fırsat bulamaz, ezilip plazmaya dönüşür.", "ara": 0.1},
+    {"id": "enerji", "metin": "İki yüz gramlık terliğin enerjisi, yirmi altı milyon ton TNT'ye eşittir. Mahalle gider, şehir gider.", "ara": 0.15},
+    {"id": "anne", "metin": "Toz bulutu dağılınca, bir kişi hâlâ ayaktadır: Annen. Elinde de, terliğin diğer teki!", "ara": 0.1},
+    {"id": "dongu", "metin": "Ve bir kez daha:", "ara": 0.03}
+  ]
+}

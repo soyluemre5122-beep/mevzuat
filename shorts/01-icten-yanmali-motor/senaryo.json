@@ -1,0 +1,16 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+16%",
+  "sahneler": [
+    {"id": "kanca", "metin": "Motorunun içinde saniyede yüz patlama oluyor. Peki bu, arabayı nasıl yürütüyor?", "ara": 0.05},
+    {"id": "tanitim", "metin": "Bu, piston. Sadece dört hareketi var.", "ara": 0.05},
+    {"id": "emme", "metin": "Bir: emme. Piston iner, içeri hava ve yakıt dolar.", "ara": 0.05},
+    {"id": "sikistirma", "metin": "İki: sıkıştırma. Piston çıkar, karışım onda birine sıkışır.", "ara": 0.05},
+    {"id": "atesleme", "metin": "Üç: ateşleme! Buji çakar, iki bin derecelik gaz pistonu aşağı fırlatır.", "ara": 0.1},
+    {"id": "egzoz", "metin": "Dört: egzoz. Piston yanmış gazı dışarı süpürür.", "ara": 0.05},
+    {"id": "krank", "metin": "Krank mili, bu iniş çıkışı dönmeye çevirir. Tekerleği döndüren de bu.", "ara": 0.05},
+    {"id": "sorun", "metin": "Ama dört hareketin sadece biri güç üretir.", "ara": 0.05},
+    {"id": "dortlu", "metin": "Çözüm: dört silindir! Biri biterken diğeri ateşlenir, güç hiç kesilmez.", "ara": 0.05},
+    {"id": "dongu", "metin": "İşte bu yüzden, otoyolda giderken", "ara": 0.02}
+  ]
+}

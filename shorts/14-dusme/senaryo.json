@@ -1,0 +1,14 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+20%",
+  "muzik": {"bpm": 104, "kok": [38, 34, 41, 36]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Tam uykuya dalarken, boşluğa düştün! Seni kim itti? Kendi beynin.", "ara": 0.15},
+    {"id": "nobet", "metin": "Beyninde iki ekip var: Biri seni uyanık tutar, diğeri uyutur. Uykuya dalarken, nöbet değişir.", "ara": 0.1},
+    {"id": "takil", "metin": "Ama bazen devir teslim karışır. Yaygın tahmine göre, beyin sapından kaslarına ani bir sinyal iner.", "ara": 0.1},
+    {"id": "sicra", "metin": "Ve kasların bir anda kasılır! Buna, hipnik sıçrama denir. On kişiden altı yedisi yaşar.", "ara": 0.15},
+    {"id": "agac", "metin": "Peki neden düşüyor gibi olursun? Beynin, gevşeyen kasları düşmek sanıyor olabilir. Belki de, ağaçta uyuyan atalarından kalma bir alarm!", "ara": 0.2},
+    {"id": "etken", "metin": "Kahve, stres ve uykusuzluk bunu artırabilir. Ama genelde zararsızdır.", "ara": 0.2},
+    {"id": "dongu", "metin": "Rahatladın mı? Güzel. Şimdi gözlerini kapat:", "ara": 0.05}
+  ]
+}

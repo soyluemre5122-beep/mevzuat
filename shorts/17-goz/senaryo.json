@@ -1,0 +1,76 @@
+{
+ "ses": "tr-TR-AhmetNeural",
+ "hiz": "+16%",
+ "muzik": {
+  "bpm": 92,
+  "kok": [
+   33,
+   36,
+   31,
+   28
+  ]
+ },
+ "sahneler": [
+  {
+   "id": "kanca",
+   "metin": "Gözünde bir delik var! Şimdi kendin göreceksin.",
+   "ara": 0.1
+  },
+  {
+   "id": "test1",
+   "metin": "Sol gözünü kapat. Sağ gözünle, artıya bak. Şimdi telefonu, yavaş yavaş yüzüne yaklaştır.",
+   "ara": 1.3,
+   "hiz": "+8%"
+  },
+  {
+   "id": "test2",
+   "metin": "Artıdan ayrılma.",
+   "ara": 2.4,
+   "hiz": "+4%"
+  },
+  {
+   "id": "oldu",
+   "metin": "Nokta kayboldu mu?",
+   "ara": 0.35
+  },
+  {
+   "id": "sor",
+   "metin": "Anlat bakalım. O nokta nereye gitti?",
+   "ara": 0.15
+  },
+  {
+   "id": "itiraf",
+   "metin": "Tamam! Orayı hiç görmüyorum! Kablolarım oradan çıkıyor!",
+   "ara": 0.15,
+   "perde": "+36Hz",
+   "hiz": "+20%"
+  },
+  {
+   "id": "ic",
+   "metin": "Sinirlerin gözden çıktığı yerde, ışığı gören hücre yok. Adı, kör nokta.",
+   "ara": 0.15
+  },
+  {
+   "id": "beyin",
+   "metin": "Ama ben masumum! O boşluğu beyin dolduruyor!",
+   "ara": 0.15,
+   "perde": "+36Hz",
+   "hiz": "+20%"
+  },
+  {
+   "id": "uydur",
+   "metin": "Yani gördüğün şeyin bir kısmı, uydurma!",
+   "ara": 0.15
+  },
+  {
+   "id": "ahta",
+   "metin": "Ahtapotta bu delik yok. Onun kabloları, arkadan çıkıyor.",
+   "ara": 0.15
+  },
+  {
+   "id": "karar",
+   "metin": "Karar: Göz suçsuz. Ama sen, her gördüğüne inanma!",
+   "ara": 1.0
+  }
+ ]
+}

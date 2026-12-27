@@ -1,0 +1,2 @@
+import { segmentForeground, removeBackground } from '@imgly/background-removal-node'; import fs from 'fs';
+const [a, b, k] = process.argv.slice(2).map(Number); for (let i = a; i <= b; i += k) { const n = String(i).padStart(3, '0'), t = Date.now(); const r = await removeBackground(`file://${process.cwd()}/crop/${n}.png`, { model: 'medium', output: { format: 'image/png' } }); fs.writeFileSync(`mk/${n}.png`, Buffer.from(await r.arrayBuffer())); console.log(n, Date.now() - t); }

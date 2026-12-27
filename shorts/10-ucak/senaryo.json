@@ -1,0 +1,15 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+17%",
+  "muzik": {"bpm": 118, "kok": [33, 29, 36, 31]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Uçağın iki motoru birden durdu! Taş gibi düşer misin? Hayır.", "ara": 0.1},
+    {"id": "suzul", "metin": "Uçak, dev bir planöre dönüşür. Bir kilometre alçalırken, yaklaşık on beş kilometre ilerler.", "ara": 0.05},
+    {"id": "mesafe", "metin": "Yani on kilometre yüksekten, Ankara'dan Bolu'ya kadar süzülebilir.", "ara": 0.05},
+    {"id": "elektrik", "metin": "Peki motor yoksa, kumandalar nasıl çalışır?", "ara": 0.05},
+    {"id": "rat", "metin": "Gövdeden gizli bir pervane çıkar! Rüzgârla döner, kumandalara güç verir.", "ara": 0.05},
+    {"id": "gercek", "metin": "İki bin birde gerçekten oldu: Üç yüz altı kişilik uçak, okyanusun üstünde on dokuz dakika motorsuz süzüldü. Herkes kurtuldu!", "ara": 0.1},
+    {"id": "taksi", "metin": "Sen de sağ salim inersin. Ama bu sefer, taksi çalışmaz.", "ara": 0.35},
+    {"id": "dongu", "metin": "Şoför sorar: Ne oldu ki?", "ara": 0.03}
+  ]
+}

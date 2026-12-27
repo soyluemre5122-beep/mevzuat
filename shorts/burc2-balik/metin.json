@@ -1,0 +1,63 @@
+{
+ "burc": "BALIK",
+ "satir": [
+  {
+   "y": [
+    "Üç yıldır",
+    "herkesin yükünü",
+    "taşıdın."
+   ],
+   "s": "Üç yıldır herkesin yükünü taşıdın."
+  },
+  {
+   "y": [
+    "Kimse fark etmedi.",
+    "Sen de söylemedin."
+   ],
+   "s": "Kimse fark etmedi. Sen de söylemedin."
+  },
+  {
+   "y": [
+    "2027’de bazı kapılar",
+    "kapanacak.",
+    "Arkalarından",
+    "ağlamayacaksın."
+   ],
+   "s": "İki bin yirmi yedide bazı kapılar kapanacak. Arkalarından ağlamayacaksın."
+  },
+  {
+   "y": [
+    "Yaz ortasında",
+    "biri gelecek.",
+    "Acele etmeyecek.",
+    "Seni dinleyecek."
+   ],
+   "s": "Yaz ortasında biri gelecek. Acele etmeyecek. Seni dinleyecek."
+  },
+  {
+   "y": [
+    "Tek bir şartı var:",
+    "paranı da kalbini de",
+    "hemen teslim etme."
+   ],
+   "s": "Tek bir şartı var: Paranı da kalbini de hemen teslim etme."
+  },
+  {
+   "y": [
+    "Ve bir gün biri sana",
+    "“nasılsın?”",
+    "diyecek."
+   ],
+   "s": "Ve bir gün biri sana nasılsın diyecek."
+  },
+  {
+   "y": [
+    "İlk kez",
+    "“iyiyim” derken",
+    "yalan söylemeyeceksin."
+   ],
+   "s": "İlk kez iyiyim derken yalan söylemeyeceksin."
+  }
+ ],
+ "ses": "tr-TR-EmelNeural"
+}

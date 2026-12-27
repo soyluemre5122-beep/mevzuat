@@ -1,0 +1,15 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+20%",
+  "muzik": {"bpm": 112, "kok": [40, 36, 43, 38]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Hıçkırık tuttu! Ya hiç durmazsa? Bir adamın hıçkırığı, altmış sekiz yıl sürdü!", "ara": 0.1},
+    {"id": "diy", "metin": "Göğsünün altında, nefes almanı sağlayan bir kas var: diyafram. Normalde, sakin sakin iner çıkar.", "ara": 0.1},
+    {"id": "mide", "metin": "Ama hızlı yersen, ya da gazlı içecek içersen, miden şişer. Yandaki sinirleri dürter.", "ara": 0.1},
+    {"id": "emir", "metin": "Sinirler alarm verir, ve diyafram bir anda kasılır! İçeri hava hücum eder.", "ara": 0.1},
+    {"id": "kapak", "metin": "Saniyenin otuzda biri kadar sonra, ses tellerin küt diye kapanır. İşte o ses: Hık!", "ara": 0.25},
+    {"id": "osb", "metin": "Amerikalı Charles Osborne'da bu, bin dokuz yüz yirmi ikide başladı. Bin dokuz yüz doksanda durdu!", "ara": 0.15},
+    {"id": "son", "metin": "Seninki, genelde birkaç dakikada geçer. İki günü aşarsa, doktora git.", "ara": 0.15},
+    {"id": "dongu", "metin": "Geçti mi? Derin bir nefes al:", "ara": 0.1}
+  ]
+}
