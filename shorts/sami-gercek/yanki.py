@@ -3,15 +3,18 @@ import subprocess, numpy as np
 SR = 48000; S = "build/s2.mp4"; A, B, Y0, M0, HIZ, KUY = 5.88, 7.40, 6.80, 7.17, .76, 2.7; fps = 24; ff = lambda *a: subprocess.run(["ffmpeg", "-y", "-v", "error", *a], check=True, capture_output=True).stdout
 o = np.frombuffer(ff("-i", S, "-ar", str(SR), "-ac", "2", "-f", "f32le", "-"), np.float32).reshape(-1, 2).astype(float); dl = (B - A) / HIZ; T = A + dl + KUY; n = int(T * SR); m = np.zeros((n, 2)); tt = lambda d: np.arange(int(d * SR)) / SR
 def al(a, b, h): k = np.arange(int((b - a) / h * SR)) * h + a * SR; return np.stack([np.interp(k, np.arange(len(o)), o[:, c]) for c in (0, 1)], 1)   # kaset gibi yavaşlat: hem ağır hem kalın
+def ag(a, b, h, p=.95):   # h: hız, p: perde (1 = özgün ton)
+    x = al(a, b, p); x.astype(np.float32).tofile("build/ag.f32"); r_ = h / p; f = f"atempo={r_}" if r_ >= .5 else f"atempo=.5,atempo={r_ / .5}"
+    y = np.frombuffer(ff("-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "build/ag.f32", "-af", f, "-f", "f32le", "-"), np.float32).reshape(-1, 2).astype(float); return y
 def bant(x, lo, hi): F = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(len(x), 1 / SR)[:, None]; return np.fft.irfft(F / (1 + (f / hi) ** 4) * (1 - 1 / (1 + (f / lo) ** 4)), len(x), axis=0)
 def koy(x, t, g=1): i = int(t * SR); x = x[:n - i]; m[i:i + len(x)] += x * g
 def yumus(x, a=.012, b=.05): q, w = int(a * SR), int(b * SR); x = x.copy(); x[:q] *= np.linspace(0, 1, q)[:, None]; x[-w:] *= np.linspace(1, 0, w)[:, None]; return x
-bas = o[:int((A + .02) * SR)].copy(); bas[-int(.02 * SR):] *= np.linspace(1, 0, int(.02 * SR))[:, None]; koy(bas, 0); koy(yumus(al(A, B, HIZ), .02, .06), A)
+bas = o[:int((A + .02) * SR)].copy(); bas[-int(.02 * SR):] *= np.linspace(1, 0, int(.02 * SR))[:, None]; koy(bas, 0); koy(yumus(ag(A, B, HIZ), .02, .06), A)
 son = A + dl; e = np.zeros((n, 2)); sv = m; m = e
-for t, a, b, h, g, hi in ((.34, Y0, B, .74, .62, 2600), (1.18, M0, B, .70, .85, 2300), (1.60, M0, B, .66, .66, 1800), (2.02, M0, B, .62, .48, 1400)): koy(yumus(bant(al(a, b, h), 130, hi)), son + t, g)
-koy(yumus(bant(al(Y0, B, HIZ), 150, 3000)), A + (Y0 - A) / HIZ + .19, .22); m = sv; r = np.random.default_rng(3); q = tt(2.6); ir = r.standard_normal((len(q), 2)) * np.exp(-q * 2.3)[:, None] * np.minimum(1, q / .03)[:, None]; ir = bant(ir, 160, 2600); ir /= np.sqrt((ir ** 2).sum(0)); N = n + len(q); src = e * 1.0; i = int(A * SR); src[i:int(son * SR)] += m[i:int(son * SR)] * .35; w = np.fft.irfft(np.fft.rfft(src, N, axis=0) * np.fft.rfft(ir, N, axis=0), N, axis=0)[:n]; m += e + w * .55
+for t, a, b, h, g, hi in ((.34, Y0, B, .94, .62, 3400), (1.18, M0, B, .93, .85, 3000), (1.60, M0, B, .92, .66, 2500), (2.02, M0, B, .91, .48, 2000)): koy(yumus(bant(ag(a, b, .78, h), 170, hi)), son + t, g)
+koy(yumus(bant(ag(Y0, B, HIZ), 170, 3200)), A + (Y0 - A) / HIZ + .19, .22); m = sv; r = np.random.default_rng(3); q = tt(2.6); ir = r.standard_normal((len(q), 2)) * np.exp(-q * 2.3)[:, None] * np.minimum(1, q / .03)[:, None]; ir = bant(ir, 160, 2600); ir /= np.sqrt((ir ** 2).sum(0)); N = n + len(q); src = e * 1.0; i = int(A * SR); src[i:int(son * SR)] += m[i:int(son * SR)] * .35; w = np.fft.irfft(np.fft.rfft(src, N, axis=0) * np.fft.rfft(ir, N, axis=0), N, axis=0)[:n]; m += e + w * .55
 def bom(t, g, d=1.7): x = tt(d); y = np.sin(2 * np.pi * (41 * x + 62 * .05 * (1 - np.exp(-x / .05)))) * np.exp(-x * 2.6) + .45 * np.sin(2 * np.pi * (82 * x + 90 * .03 * (1 - np.exp(-x / .03)))) * np.exp(-x * 6); y += bant(r.standard_normal((len(x), 1)), 60, 700)[:, 0] * np.exp(-x * 22) * 1.2; koy(np.tanh(y * 1.6)[:, None] * np.ones(2), t, g)
-bom(A - .02, .20, 1.0); bom(son + .03, .62)
+bom(A - .02, .20, 1.0); bom(son + .03, .46)
 f = tt(.5); u = f / .5; koy((bant(r.standard_normal((len(f), 1)), 150, 1400)[:, 0] * u ** 2.2)[:, None] * np.ones(2), A - .5, .16)
 hv = al(3.2, 4.8, 1); i = int(son * SR); 
 while i < n: p = yumus(hv, .25, .25); k = min(len(p), n - i); m[i:i + k] += p[:k] * .7; i += len(p) - int(.25 * SR)
