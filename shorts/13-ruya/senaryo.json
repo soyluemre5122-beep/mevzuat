@@ -1,0 +1,16 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+15%",
+  "muzik": {"bpm": 100, "kok": [38, 33, 41, 36]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Dün gece büyük ihtimalle rüya gördün. Ama hatırlamıyorsun!", "ara": 0.05},
+    {"id": "imza", "metin": "Acaba nereye gitti?", "ara": 0.1},
+    {"id": "arsiv", "metin": "Sen uyurken, beynin çalışıyor. En güçlü tahmine göre, gününü ayıklıyor: Bu kalsın, bu çöpe!", "ara": 0.1},
+    {"id": "sacma", "metin": "O sırada parçalar birbirine karışıyor. Ve patronun, penguen olup seni sınav yapıyor.", "ara": 0.7},
+    {"id": "kac", "metin": "Rüyada koşarsın, ama yataktan fırlamazsın. Çünkü beynin, kaslarını kapatıyor.", "ara": 0.15},
+    {"id": "unut", "metin": "Kaydı tutan kimyasal da, o sırada çok az. Yani uyanınca, rüya siliniyor.", "ara": 0.2},
+    {"id": "sabah", "metin": "Neyse, sabah oldu. Uyandın!", "ara": 0.9},
+    {"id": "emin", "metin": "Emin misin?", "ara": 0.75},
+    {"id": "dongu", "metin": "Bir daha söyleyeyim:", "ara": 0.03}
+  ]
+}
