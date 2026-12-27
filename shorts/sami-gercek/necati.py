@@ -14,23 +14,41 @@ for a, b in zip(ks, ks[1:]):   # ara kareler: optik akış + sürüklenme düzel
     e = A[b][:2] - y[-1]; 
     for i, f in enumerate(range(a, b + 1)): u = i / (b - a); P[f] = np.concatenate([y[i] + e * u, A[a][2:] * (1 - u) + A[b][2:] * u])
 F = sorted(P); X = np.array([P[f] for f in F]); k = np.array([1, 2, 3, 2, 1]) / 9; Xs = np.stack([np.convolve(np.pad(X[:, i], 2, mode="edge"), k, "valid") for i in range(4)], 1); P = {f: np.concatenate([X[i, :2] * .6 + Xs[i, :2] * .4, Xs[i, 2:]]) for i, f in enumerate(F)}
+CIK = {57: (366, 577), 58: (367, 571), 59: (364, 565), 60: (362, 556), 61: (357, 547), 62: (357, 541), 63: (359, 538), 64: (360, 535), 65: (361, 534), 66: (362, 533)}   # kanat parçayı çekerken
+for f, q in CIK.items(): u = (f - 57) / 10; P[f] = np.array([*q, 42 * (.62 + .38 * u ** .8), 31.])
+u_ = {f: P[f][:2].copy() for f in range(57, 72)}
+for f in range(58, 71): P[f][:2] = (u_[f - 1] + 2 * u_[f] + u_[f + 1]) / 4
 # gaga parçası (kare 168; 3x koordinat, taban kırık)
 S = 4; pol = np.array([(345,92),(420,137),(490,187),(546,250),(573,308),(579,350),(566,396),(546,439),(537,402),(500,391),(432,386),(384,372),(338,344),(290,322),(313,288),(293,252),(325,216),(301,180),(337,143),(317,112)], float) / 3; org = im(168)[490:690, 260:480]; b_ = cv2.resize(org, None, fx=S, fy=S, interpolation=cv2.INTER_LANCZOS4).astype(np.float32); al = np.zeros(b_.shape[:2], np.uint8); cv2.fillPoly(al, [np.int32(pol * S)], 255, cv2.LINE_AA); al = cv2.GaussianBlur(cv2.erode(al, np.ones((5, 5))), (0, 0), 2.2).astype(np.float32) / 255
 kir = np.array([(345,92),(317,112),(337,143),(301,180),(325,216),(293,252),(313,288),(290,322)], float) / 3 * S; h = np.zeros(al.shape, np.uint8); cv2.polylines(h, [np.int32(kir)], False, 255, int(5 * S)); h = cv2.GaussianBlur(h, (0, 0), 1.4 * S).astype(np.float32)[..., None] / 255; b_ = b_ * (1 - .62 * h) + np.array([92, 128, 150], np.float32) * .62 * h   # kırık yüz: kemik rengi
 b_ = np.clip((b_ - 20) * 1.10 + 16, 0, 255); tb = np.array([310, 215.]) / 3 * S; uc = np.array([560, 330.]) / 3 * S; ek = uc - tb; ac0 = np.arctan2(ek[1], ek[0]); boy = np.hypot(*ek)
+SOL = {34: (381, 650), 36: (380, 645), 38: (380, 642), 40: (378, 638), 42: (376, 635), 44: (374, 630), 46: (373, 622), 48: (372, 612), 50: (366, 587), 52: (362, 577), 54: (364, 577), 56: (364, 575)}; SAG = {48: (397, 602), 50: (390, 580), 52: (388, 572), 54: (388, 570), 56: (387, 570)}
+def metal(I, x, y, R_, parlak=88, doy=88):
+    hsv = cv2.cvtColor(I, cv2.COLOR_BGR2HSV); yy, xx = np.mgrid[:I.shape[0], :I.shape[1]]; m = ((hsv[..., 1] < doy) & (hsv[..., 2] > parlak) & (np.hypot(xx - x, yy - y) < R_)).astype(np.uint8); return cv2.dilate(m, np.ones((5, 5)))
+def sil(I, f):   # gagadayken görünen metal parıltısını kaldır
+    J = I.copy()
+    for G2, R_ in ((SOL, 15), (SAG, 11)):
+        k = sorted(G2)
+        if not k[0] <= f <= k[-1]: continue
+        x, y = (np.interp(f, k, [G2[q][i] for q in k]) for i in (0, 1)); m = metal(J, x, y, R_); B = cv2.inpaint(J, m, 4, cv2.INPAINT_TELEA); B = cv2.addWeighted(B, .8, np.full_like(B, (38, 74, 96)), .2, 0) if G2 is SOL else B; w = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.3)[..., None]; J = (J * (1 - w) + B * w).astype(np.uint8)
+    return J
+def onde(I, x, y):   # Sami'nin üst gagası: parçanın önünde kalır
+    hsv = cv2.cvtColor(I, cv2.COLOR_BGR2HSV); m = ((hsv[..., 0] > 9) & (hsv[..., 0] < 32) & (hsv[..., 1] > 92) & (hsv[..., 2] > 92)).astype(np.uint8); m[int(y) + 6:] = 0; m[:, int(x) + 34:] = 0; m[:, :int(x) - 150] = 0; m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7))); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5))); n, lb, st, _ = cv2.connectedComponentsWithStats(m); return cv2.GaussianBlur((lb == 1 + np.argmax(st[1:, 4])).astype(np.float32), (0, 0), 1.1) if n > 1 else m * 0.
 def tak(I, f, on=1):
-    x, y, w, hh = P[f]; J = I.copy(); m = np.zeros(I.shape[:2], np.uint8); cv2.ellipse(m, (int(x), int(y - hh * .28)), (int(w * .62), int(hh * .62)), 0, 0, 360, 255, -1); cv2.ellipse(m, (int(x + w * .06), int(y - hh * .84)), (int(w * .38), int(hh * .32)), 0, 0, 360, 255, -1)
+    x, y, w, hh = P[f]; cikis = f < 72; ust = onde(I, x, y) if cikis else None; asil = I
+    if f < 67: q = metal(I, x - 2, y - 16, 27, 70, 80); yy, xx = np.mgrid[:I.shape[0], :I.shape[1]]; q[:, :int(x) - 16] = 0; I = np.where(cv2.GaussianBlur(q.astype(np.float32), (0, 0), 1)[..., None] > .3, cv2.inpaint(I, q, 4, cv2.INPAINT_TELEA), I)
+    J = I.copy(); m = np.zeros(I.shape[:2], np.uint8); cv2.ellipse(m, (int(x), int(y - hh * .28)), (int(w * .62), int(hh * .62)), 0, 0, 360, 255, -1); cv2.ellipse(m, (int(x + w * .06), int(y - hh * .84)), (int(w * .38), int(hh * .32)), 0, 0, 360, 255, -1)
     R = I[int(y):int(y) + 1, :]; hsv = cv2.cvtColor(I, cv2.COLOR_BGR2HSV); yy, xx = np.mgrid[:I.shape[0], :I.shape[1]]; ty = ((hsv[..., 1] < 105) & (hsv[..., 2] < 118) & (yy > y - hh * .20) & (np.abs(xx - x) < w * 1.4)).astype(np.uint8) * 255; ty = cv2.morphologyEx(ty, cv2.MORPH_OPEN, np.ones((5, 5))); ty = cv2.morphologyEx(ty, cv2.MORPH_CLOSE, np.ones((9, 9))); nn, lb, st, _ = cv2.connectedComponentsWithStats(ty); ty = (lb == (1 + np.argmax(st[1:, 4]))).astype(np.uint8) * 255 if nn > 1 else ty
-    m[ty > 0] = 0; J = cv2.inpaint(I, m, 5, cv2.INPAINT_TELEA); br = cv2.GaussianBlur(J, (0, 0), 3); mm = cv2.GaussianBlur(m, (0, 0), 2)[..., None] / 255.; J = J * (1 - mm) + br * mm
+    m[ty > 0] = 0
+    if f < 67: m[:] = 0
+    if cikis: m[ust > .5] = 0
+    J = cv2.inpaint(I, m, 5, cv2.INPAINT_TELEA); br = cv2.GaussianBlur(J, (0, 0), 3); mm = cv2.GaussianBlur(m, (0, 0), 2)[..., None] / 255.; J = J * (1 - mm) + br * mm
     s = 1.40 * w / boy; aci = -np.pi * .47 - ac0; c, sn = np.cos(aci) * s, np.sin(aci) * s; hx, hy = x + w * .13, y + hh * .17; M = np.array([[c, -sn, hx - c * tb[0] + sn * tb[1]], [sn, c, hy - sn * tb[0] - c * tb[1]]], np.float32); H, W = I.shape[:2]; a = cv2.warpAffine(al, M, (W, H), flags=cv2.INTER_AREA); col = cv2.warpAffine(b_, M, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
-    a = cv2.GaussianBlur(a, (0, 0), .7); tm = cv2.GaussianBlur(cv2.threshold(cv2.GaussianBlur(ty, (0, 0), 5), 127, 255, cv2.THRESH_BINARY)[1], (0, 0), 1.4) / 255.; a = a * (1 - tm) * np.clip((y + hh * .13 - yy) / 4 + .5, 0, 1); gol = cv2.GaussianBlur(np.roll(a, (5, 3), (0, 1)), (0, 0), 5) * .35 * tm; J = J * (1 - gol[..., None]); a = (a * on)[..., None]; return np.clip(J * (1 - a) + col * a, 0, 255).astype(np.uint8)
-OF = {34: (0, -14), 40: (0, -12), 44: (0, -8), 48: (2, 26), 52: (-4, 6), 56: (12, 2), 60: (18, -34), 64: (12, -20), 66: (8, -8)}; ok_ = sorted(OF)
-def boya(I, f):   # gagadayken görünen metal parıltısını kemik-sarıya çevir
-    x, y = g(f) + np.array([np.interp(f, ok_, [OF[k][i] for k in ok_]) for i in (0, 1)]); R_ = 25 if f < 58 else 31; hsv = cv2.cvtColor(I, cv2.COLOR_BGR2HSV).astype(np.float32); yy, xx = np.mgrid[:I.shape[0], :I.shape[1]]; bol = np.exp(-(((xx - x) / R_) ** 2 + ((yy - y) / R_) ** 2) ** 3); gri = np.clip((112 - hsv[..., 1]) / 30, 0, 1) * np.clip((hsv[..., 2] - 70) / 40, 0, 1); k = cv2.GaussianBlur((gri * bol).astype(np.float32), (0, 0), 1.6)[..., None]; L = cv2.GaussianBlur(hsv[..., 2], (0, 0), 1.6)[..., None] / 255; L = .30 + .58 * L; sari = np.concatenate([L * 70, L * 165, L * 212], -1); return np.clip(I * (1 - k) + sari * k, 0, 255).astype(np.uint8)
+    a = cv2.GaussianBlur(a, (0, 0), .7); tm = cv2.GaussianBlur(cv2.threshold(cv2.GaussianBlur(ty, (0, 0), 5), 127, 255, cv2.THRESH_BINARY)[1], (0, 0), 1.4) / 255.; a = a * (1 - tm) * np.clip((y + hh * .13 - yy) / 4 + .5, 0, 1)
+    if cikis: a = a * (1 - ust)
+    gol = cv2.GaussianBlur(np.roll(a, (5, 3), (0, 1)), (0, 0), 5) * .35 * tm; J = J * (1 - gol[..., None]); a = (a * on * min(1, (f - 56) / 3))[..., None]; return np.clip(J * (1 - a) + col * a, 0, 255).astype(np.uint8)
 if __name__ == "__main__":
     from multiprocessing import Pool
-    def yap(f): I = im(f); J = tak(I, f) if f >= 67 else boya(I, f) if f >= 34 else I; cv2.imwrite(f"{D}/ng/{f:03d}.png", J)
+    def yap(f): I = im(f); J = tak(I, f) if f >= 57 else sil(I, f); cv2.imwrite(f"{D}/ng/{f:03d}.png", J)
     with Pool(4) as p: p.map(yap, range(1, 193))
-    T = []
-    for f in (40,48,52,56,60,64,67,68,72,76,84,92,100,108,116,124,132,140,148,156,164,172,184,192): x, y = map(int, g(f)); I = cv2.copyMakeBorder(cv2.imread(f"{D}/ng/{f:03d}.png"), 130, 130, 130, 130, cv2.BORDER_REPLICATE)[y:y + 260, x:x + 260]; cv2.putText(I, str(f), (6, 26), 0, .8, (0, 0, 255), 2); T.append(I)
-    cv2.imwrite(D + "/n6.png", np.vstack([np.hstack(T[i:i + 8]) for i in range(0, 24, 8)]))
+    z = lambda L: np.hstack([cv2.putText(cv2.resize(cv2.imread(f"{D}/ng/{f:03d}.png")[430:690, 250:450], (200, 260)), str(f), (4, 22), 0, .7, (0, 0, 255), 2) for f in L]); cv2.imwrite(D + "/p2.png", np.vstack([z(range(34, 54, 2)), z(range(53, 63)), z(range(63, 73))]))
