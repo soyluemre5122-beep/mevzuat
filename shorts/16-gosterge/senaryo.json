@@ -62,7 +62,12 @@
   {
    "id": "karar",
    "metin": "Karar: Suçsuz! Ama sakın gaza basma. Ne kadar yalan söylediğini sana söylemiyor.",
-   "ara": 1.0
+   "ara": 0.2
+  },
+  {
+   "id": "son",
+   "metin": "Sıradaki şüpheliyi, sen yaz.",
+   "ara": 0.9
   }
  ]
 }
