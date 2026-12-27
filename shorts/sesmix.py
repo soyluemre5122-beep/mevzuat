@@ -51,6 +51,9 @@ if "efektler" in M:   # genel biçim: bölüm kendi efekt listesini verir
         elif k == "miyav":   # f: ses perdesi çarpanı (küçük = dev kedi)
             q = e.get("f", 1); L = .62 / q ** .5; x = tt(L); u = x / L; f0 = 560 * q * (.75 + .5 * np.sin(np.pi * u ** .7)) + 9 * np.sin(2 * np.pi * 6 * x); ph = 2 * np.pi * np.cumsum(f0) / SR
             y = sum(np.sin(ph * n) * (1 / n) * np.exp(-((n * 560 * q - 700 - 900 * np.sin(np.pi * u)) / 1100) ** 2) for n in range(1, 9)); add(fx, y * np.sin(np.pi * u) ** .6, t, g)
+        elif k == "hik":   # kısa nefes çekişi + ses tellerinin küt diye kapanması; f: perde çarpanı
+            q = e.get("f", 1); x = tt(.13); u = x / .13; ph = 2 * np.pi * np.cumsum(q * (250 + 330 * u ** 1.5)) / SR; y = sum(np.sin(ph * n) / n ** 1.1 for n in range(1, 7)) * u ** .8 + .5 * band(noise(.13), 900, 5000) * u; y *= np.minimum(1, (.13 - x) / .006)
+            add(fx, y, t, g); x = tt(.07); add(fx, (np.sin(2 * np.pi * 150 * x) + .5 * band(noise(.07), 200, 2500)) * np.exp(-x * 60), t + .13, g * .9)
         elif k == "mir": x = tt(d); add(fx, band(noise(d), 60, 480) * (.5 + .5 * np.sin(2 * np.pi * 25 * x)) ** 2 * (.7 + .3 * np.sin(2 * np.pi * .8 * x)) * np.minimum(1, np.minimum(x, d - x) / .15 + 1e-6) * 2.2, t, g)
         elif k == "baloncuk": x = tt(.09); add(fx, np.sin(2 * np.pi * (420 * x + 5200 * x ** 2)) * np.exp(-x * 32) * np.minimum(1, x / .003), t, g)
         elif k == "esne":   # f: perde çarpanı
