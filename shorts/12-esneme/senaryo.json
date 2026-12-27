@@ -1,0 +1,15 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+14%",
+  "muzik": {"bpm": 92, "kok": [36, 41, 38, 43]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Bu video bitmeden, esneyeceksin. Hatta başladı bile!", "ara": 0.35},
+    {"id": "oksijen", "metin": "Oksijenin azaldığı için mi? Hayır! Deneyde saf oksijen soludular, yine aynı şekilde esnediler.", "ara": 0.1},
+    {"id": "beyin", "metin": "En güçlü tahmin şu: Esnemek, beynini serinletiyor. Bilgisayarın fanı gibi.", "ara": 0.1},
+    {"id": "havlu", "metin": "Alnına soğuk havlu koyanlar, daha az esnedi.", "ara": 0.1},
+    {"id": "bulasma", "metin": "Üstelik bulaşıcı! En çok da sevdiklerinden kaparsın. Köpeğin bile, senden kapabilir.", "ara": 0.2},
+    {"id": "test", "metin": "Hadi, şimdi esnememeye çalış.", "ara": 3.6},
+    {"id": "final", "metin": "Esnedin, değil mi? Kaç saniye dayandın, yaz.", "ara": 0.2},
+    {"id": "dongu", "metin": "Hâlâ esnemediysen, uyarıyorum:", "ara": 0.03}
+  ]
+}
