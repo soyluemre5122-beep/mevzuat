@@ -1,0 +1,73 @@
+{
+ "ses": "tr-TR-AhmetNeural",
+ "hiz": "+17%",
+ "muzik": {
+  "bpm": 100,
+  "kok": [
+   33,
+   36,
+   31,
+   28
+  ]
+ },
+ "sahneler": [
+  {
+   "id": "kanca",
+   "metin": "Hız göstergen sana yalan söylüyor! Yüz yirmi diyor, ama gerçek hızın yüz on beş olabilir.",
+   "ara": 0.15
+  },
+  {
+   "id": "itiraf",
+   "metin": "Tamam, itiraf ediyorum! Ama mecburdum!",
+   "ara": 0.2,
+   "perde": "+42Hz",
+   "hiz": "+22%"
+  },
+  {
+   "id": "nasil",
+   "metin": "Baştan anlat. Hızı nereden biliyorsun?",
+   "ara": 0.12
+  },
+  {
+   "id": "teker",
+   "metin": "Tekerdeki sensör, dönen dişleri sayar. Ben de turu, lastiğin çevresiyle çarparım.",
+   "ara": 0.12,
+   "perde": "+42Hz",
+   "hiz": "+22%"
+  },
+  {
+   "id": "asin",
+   "metin": "Peki lastik aşınırsa?",
+   "ara": 0.1
+  },
+  {
+   "id": "kucuk",
+   "metin": "Küçülür, daha hızlı döner. Ben de seni daha hızlı sanırım!",
+   "ara": 0.15,
+   "perde": "+42Hz",
+   "hiz": "+22%"
+  },
+  {
+   "id": "kural",
+   "metin": "Üstelik kural çok net: Biraz fazla göstermem serbest. Az göstermem, yasak!",
+   "ara": 0.15,
+   "perde": "+42Hz",
+   "hiz": "+22%"
+  },
+  {
+   "id": "neden",
+   "metin": "Çünkü az gösterseydi, sen farkında olmadan hız yapardın.",
+   "ara": 0.2
+  },
+  {
+   "id": "karar",
+   "metin": "Karar: Suçsuz! Ama sakın gaza basma. Ne kadar yalan söylediğini sana söylemiyor.",
+   "ara": 0.2
+  },
+  {
+   "id": "son",
+   "metin": "Sıradaki şüpheliyi, sen yaz.",
+   "ara": 0.9
+  }
+ ]
+}
