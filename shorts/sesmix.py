@@ -18,6 +18,10 @@ hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 def pluck(f, d, br): x = tt(d); return sum(np.sin(2 * np.pi * f * k * x) / k * np.exp(-x * (br + 3 * k)) for k in range(1, 7)) * np.minimum(1, x / .004)
 for br in range(bars):
     r, c = ch[br % 4]
+    if mz.get("tarz") == "hayal":   # davulsuz, uzun akor + çan arpeji
+        x = tt(4 * q + 1.2); e = np.minimum(1, np.minimum(x / 1.1, (x[-1] - x) / 1.2)); add(mus, sum(np.sin(2 * np.pi * hz(m) * x * (1 + d) + 2 * np.sin(2 * np.pi * .13 * x)) / (1 + .02 * max(0, m - 55)) for m in [r, *c] for d in (-.002, 0, .002)) * e, br * 4 * q, .05)
+        for i, k in enumerate([0, 2, 3, 1, 3, 2]): x = tt(2.4); f = hz(c[k] + 12); add(mus, (np.sin(2 * np.pi * f * x) + .35 * np.sin(2 * np.pi * f * 2.76 * x) * np.exp(-x * 5)) * np.exp(-x * 2.2) * np.minimum(1, x / .004), (br * 4 + i * .667) * q, .085)
+        continue
     for e in range(8): add(mus, pluck(hz(r - 0), .3, 5), (br * 4 + e * .5) * q, .30 if e % 2 == 0 else .2)
     for e, k in enumerate([0, 2, 1, 3, 2, 1, 3, 2]): add(mus, pluck(hz(c[k] + 12), .5, 6), (br * 4 + e * .5) * q, .075)
     x = tt(4 * q); add(mus, sum(np.sin(2 * np.pi * hz(m) * x * (1 + d)) for m in c for d in (-.0015, .0015)) * np.sin(np.pi * x / x[-1]) ** .5, br * 4 * q, .016)
