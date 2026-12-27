@@ -1,0 +1,15 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+16%",
+  "muzik": {"bpm": 114, "kok": [35, 38, 31, 33]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Yürüyen merdiven ayakkabını kaptı! Seni içine çeker mi?", "ara": 0.35},
+    {"id": "cevap", "metin": "Seni, hayır. Ama ayağın için tehlike gerçek.", "ara": 0.05},
+    {"id": "bosluk", "metin": "Basamakla yan duvar arasında, incecik bir boşluk var. En çok yumuşak terlikler sıkışır.", "ara": 0.05},
+    {"id": "firca", "metin": "Kenardaki fırçalar, ayakkabı parlatmak için değil! Ayağını o boşluktan uzak tutuyor.", "ara": 0.05},
+    {"id": "dugme", "metin": "Sıkışırsan hemen bağır! Merdivenin başında ve sonunda, kırmızı bir düğme var. Basılınca, merdiven durur.", "ara": 0.1},
+    {"id": "kural", "metin": "En iyisi hiç sıkışmamak: Ortada dur, bağcığını bağla.", "ara": 0.05},
+    {"id": "final", "metin": "Merdiven durdu, kurtuldun. Ama şimdi de herkes, mahsur kaldı!", "ara": 0.9},
+    {"id": "dongu", "metin": "Tam tamir edildi ki:", "ara": 0.03}
+  ]
+}
