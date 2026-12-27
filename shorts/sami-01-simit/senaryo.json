@@ -1,0 +1,64 @@
+{
+ "ses": "tr-TR-AhmetNeural",
+ "hiz": "+8%",
+ "muzik": {
+  "bpm": 92,
+  "kok": [
+   38,
+   43,
+   45,
+   38
+  ]
+ },
+ "sahneler": [
+  {
+   "id": "sor",
+   "metin": "Hop, hemşerim! Hepsini sen mi yiyecen?",
+   "perde": "-14Hz",
+   "hiz": "+12%",
+   "filtre": "aresample=48000,asetrate=43700,aresample=48000,atempo=1.098",
+   "catal": 0.8,
+   "ara": 0.2
+  },
+  {
+   "id": "evet",
+   "metin": "Evet?",
+   "perde": "+40Hz",
+   "ara": 0.45
+  },
+  {
+   "id": "yanlis",
+   "metin": "Yannış cevap.",
+   "perde": "-20Hz",
+   "hiz": "-4%",
+   "filtre": "aresample=48000,asetrate=43700,aresample=48000,atempo=1.098",
+   "catal": 0.8,
+   "ara": 0.75
+  },
+  {
+   "id": "simit",
+   "metin": "Simidim!",
+   "perde": "+50Hz",
+   "hiz": "+12%",
+   "ara": 0.7
+  },
+  {
+   "id": "bayat",
+   "metin": "Ne bağırıyon la? Daş gibi zaten!",
+   "perde": "-14Hz",
+   "hiz": "+15%",
+   "filtre": "aresample=48000,asetrate=43700,aresample=48000,atempo=1.098",
+   "catal": 0.8,
+   "ara": 0.6
+  },
+  {
+   "id": "cay",
+   "metin": "Çay da mı yoh?",
+   "perde": "-16Hz",
+   "hiz": "+4%",
+   "filtre": "aresample=48000,asetrate=43700,aresample=48000,atempo=1.098",
+   "catal": 0.8,
+   "ara": 0.6
+  }
+ ]
+}

@@ -54,6 +54,10 @@ if "efektler" in M:   # genel biçim: bölüm kendi efekt listesini verir
         elif k == "hik":   # kısa nefes çekişi + ses tellerinin küt diye kapanması; f: perde çarpanı
             q = e.get("f", 1); x = tt(.13); u = x / .13; ph = 2 * np.pi * np.cumsum(q * (250 + 330 * u ** 1.5)) / SR; y = sum(np.sin(ph * n) / n ** 1.1 for n in range(1, 7)) * u ** .8 + .5 * band(noise(.13), 900, 5000) * u; y *= np.minimum(1, (.13 - x) / .006)
             add(fx, y, t, g); x = tt(.07); add(fx, (np.sin(2 * np.pi * 150 * x) + .5 * band(noise(.07), 200, 2500)) * np.exp(-x * 60), t + .13, g * .9)
+        elif k == "marti":   # martı çığlığı; f: perde çarpanı
+            q = e.get("f", 1)
+            for i, L in enumerate((.34, .2, .2)): x = tt(L); u = x / L; f0 = q * (720 + 620 * np.sin(np.pi * u ** .6) - 180 * u); ph = 2 * np.pi * np.cumsum(f0) / SR; add(fx, sum(np.sin(ph * n + .6 * np.sin(ph * .5)) / n ** .9 for n in range(1, 6)) * np.sin(np.pi * u) ** .5, t + (0, .4, .66)[i], g)
+        elif k == "duduk": x = tt(d); add(fx, sum(np.sin(2 * np.pi * h * x) * a for h, a in ((98, 1), (147, .7), (196, .5), (294, .3), (392, .15))) * np.minimum(1, np.minimum(x / .12, (d - x) / .3)), t, g)
         elif k == "mir": x = tt(d); add(fx, band(noise(d), 60, 480) * (.5 + .5 * np.sin(2 * np.pi * 25 * x)) ** 2 * (.7 + .3 * np.sin(2 * np.pi * .8 * x)) * np.minimum(1, np.minimum(x, d - x) / .15 + 1e-6) * 2.2, t, g)
         elif k == "baloncuk": x = tt(.09); add(fx, np.sin(2 * np.pi * (420 * x + 5200 * x ** 2)) * np.exp(-x * 32) * np.minimum(1, x / .003), t, g)
         elif k == "esne":   # f: perde çarpanı
