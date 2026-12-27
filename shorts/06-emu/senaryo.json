@@ -1,0 +1,15 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+16%",
+  "muzik": {"bpm": 126, "kok": [40, 40, 45, 35]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Avustralya ordusu kuşlara savaş açtı. Ve kaybetti! Şaka değil, gerçekten oldu.", "ara": 0.05},
+    {"id": "sebep", "metin": "Yıl bin dokuz yüz otuz iki. Yirmi bin emu, çiftçilerin buğdayına dadandı.", "ara": 0.05},
+    {"id": "ordu", "metin": "Ordu iki makineli tüfek ve on bin mermi yolladı. Ne kadar zor olabilirdi ki?", "ara": 0.05},
+    {"id": "pusu", "metin": "Gölette pusu kurdular. Bin emu geldi, ve tüfek tutukluk yaptı!", "ara": 0.1},
+    {"id": "kamyon", "metin": "Tüfeği kamyona bağladılar. Ama emular, kamyondan hızlı çıktı!", "ara": 0.1},
+    {"id": "komutan", "metin": "Komutan, emuları tanklara benzetti. Sonunda ordu pes edip çekildi.", "ara": 0.05},
+    {"id": "meclis", "metin": "Mecliste bile, her raundu emular kazandı dediler.", "ara": 0.1},
+    {"id": "dongu", "metin": "Yani, inanması zor ama:", "ara": 0.03}
+  ]
+}

@@ -44,6 +44,10 @@ if "efektler" in M:   # genel biçim: bölüm kendi efekt listesini verir
         elif k == "kopma": x = tt(.6); add(fx, sum(np.sin(2 * np.pi * f * x) * np.exp(-x * z) for f, z in ((310, 9), (743, 11), (1290, 14), (2210, 18))) * .5 + band(noise(.6), 1500, 9000) * np.exp(-x * 38), t, g)
         elif k == "ruzgar": x = tt(d); add(fx, band(noise(d), 250, 1900) * (x / d) ** .7 * np.minimum(1, (d - x) / .06), t, g)
         elif k == "surtunme": x = tt(d); add(fx, (band(noise(d), 1800, 6500) + .35 * np.sin(2 * np.pi * (2300 * x - 500 * x ** 2) + 3 * np.sin(2 * np.pi * 37 * x))) * np.minimum(1, np.minimum(x, d - x) / .04 + 1e-6), t, g)
+        elif k == "adim": x = tt(.09); add(fx, (np.sin(2 * np.pi * 85 * x) + .5 * band(noise(.09), 150, 1200)) * np.exp(-x * 45), t, g * (.6 + .8 * rng.random()))
+        elif k == "tat": x = tt(.12); add(fx, band(noise(.12), 200, 5000) * np.exp(-x * 45) + .7 * np.sin(2 * np.pi * 130 * x) * np.exp(-x * 35), t, g)
+        elif k == "emu":   # emunun boğuk davul sesi
+            for q in range(3): x = tt(.2); add(fx, np.sin(2 * np.pi * (78 * x + 1.2 * (1 - np.exp(-x * 30)))) * np.minimum(1, x / .012) * np.exp(-x * 14) + .3 * np.sin(2 * np.pi * 156 * x) * np.exp(-x * 20), t + q * .15, g)
         elif k == "motor":
             x = tt(d); f = 34 + 2 * np.sin(2 * np.pi * .4 * x); ph = 2 * np.pi * np.cumsum(f) / SR; y = sum(np.sin(ph * n + n) / n for n in (1, 2, 3, 4, 6)) * (.8 + .2 * np.sin(ph / 2)) + .5 * band(noise(d), 60, 420)
             add(fx, y * np.minimum(1, np.minimum(x, d - x) / .06 + 1e-6), t, g * .3)

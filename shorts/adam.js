@@ -1,7 +1,7 @@
 // Kanalın sabit karakteri: turuncu kazaklı adam (ayak tabanı y=0, boy ~1.75)
 import * as THREE from 'three'; import { std, mesh, box, lerp } from '/ortak.js';
-export function adam() {
-  const g = new THREE.Group(), P = { g, sac: [], kas: [] }, ten = std('#e8b48c', 0, .7), ust = std('#ff7a2e', 0, .8), alt = std('#2f4468', 0, .8), sac = std('#3a2418', 0, .9), kap = (r, L, m, p, x, y, z) => mesh(new THREE.CapsuleGeometry(r, L, 6, 18), m, p, x, y, z), S = (r, m, p, x, y, z) => mesh(new THREE.SphereGeometry(r, 24, 18), m, p, x, y, z);
+export function adam(o = {}) { // o: {ust, alt, sacR} renkleri
+  const g = new THREE.Group(), P = { g, sac: [], kas: [] }, ten = std('#e8b48c', 0, .7), ust = std(o.ust || '#ff7a2e', 0, .8), alt = std(o.alt || '#2f4468', 0, .8), sac = std(o.sacR || '#3a2418', 0, .9), kap = (r, L, m, p, x, y, z) => mesh(new THREE.CapsuleGeometry(r, L, 6, 18), m, p, x, y, z), S = (r, m, p, x, y, z) => mesh(new THREE.SphereGeometry(r, 24, 18), m, p, x, y, z);
   P.gv = new THREE.Group(); P.gv.position.y = .9; g.add(P.gv); kap(.17, .32, ust, P.gv, 0, .3, 0).scale.set(1.12, 1, .8); P.bas = new THREE.Group(); P.bas.position.y = .72; P.gv.add(P.bas); S(.155, ten, P.bas, 0, .1, 0).scale.y = 1.12; mesh(new THREE.SphereGeometry(.168, 28, 16, 0, 6.3, 0, 1.45), sac, P.bas, 0, .13, -.012).rotation.x = -.35;
   for (let i = 0; i < 9; i++) { const h = mesh(new THREE.ConeGeometry(.045, .16, 8), sac, P.bas, .11 * Math.cos(i * .7), .27, .09 * Math.sin(i * .7)); h.rotation.set(.5 * Math.sin(i * .7), 0, -.5 * Math.cos(i * .7)); P.sac.push(h); }
   P.bebek = []; for (const s of [-1, 1]) { S(.037, std('#fff', 0, .3), P.bas, s * .058, .12, .137).scale.z = .5; P.bebek.push(S(.017, std('#111', 0, .3), P.bas, s * .058, .12, .154)); const k = box(.055, .012, .015, sac, P.bas, s * .058, .185, .145); k.rotation.z = -s * .25; P.kas.push(k); }
