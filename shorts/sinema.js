@@ -23,7 +23,7 @@ export function studyo(kutular, taban = '#0a0a0a') {
 }
 
 // ── model: insan.glb parçaları dünya koordinatında (metre) ──
-const gl = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(window.MODEL || '/model/insan.glb'); gl.scene.updateMatrixWorld(true);
+const gl = window.MODEL === 'yok' ? { scene: new THREE.Group() } : await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(window.MODEL || '/model/insan.glb'); gl.scene.updateMatrixWorld(true);
 const ham = {};
 gl.scene.traverse(o => {
   if (!o.isMesh) return;
