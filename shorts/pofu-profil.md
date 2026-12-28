@@ -16,3 +16,7 @@ Mor bir oyun hamuru. Her sabah raftaki kutusunda uyanır, her gün başka bir ç
 ## Yayın planı (onaylandı)
 Hafta içi her gün 30-45 sn mini (tek şaka), cumartesi 3 dk asıl bölüm (tam hikâye), ay sonu derleme. Yayından önce 7 bölüm biriktirilir.
 **İlk hafta:** Pzt hapşırık (gözler yer değiştirir) · Sal ayna · Çar tüy yapışması · Per kurabiye kalıbı (yıldız) · Cum kapanmayan kapak · Cmt Kuaför (asıl bölüm)
+
+## Hedef: 3-6 yaş
+Bölüm başına tek sorun. Şaka üç kez: ikisi aynı, üçüncüsü ters köşe. Az kesme, yüze uzun yakın plan. Üzüntü kısa, son sarılma/pop. Sabit imza: uyanış, melodi, "pop!". Ders vermeden renk, şekil, nezaket, paylaşma.
+**Yeni sıra:** 1 kurabiye kalıbı · 2 hapşırık · 3 ayna · 4 tüy · 5 kapak · 6 Kuaför (asıl). Kâbus sonraya; süpürge kısmı lunapark gibi neşeli.
