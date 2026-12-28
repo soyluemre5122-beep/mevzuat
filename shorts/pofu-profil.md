@@ -31,3 +31,8 @@ Bölüm başına tek sorun. Şaka üç kez: ikisi aynı, üçüncüsü ters kö�
 - **Hareketi:** düşünürken düğmesini ovar; sevinince iki zıplayıp bir döner.
 - **Hazine:** her günden küçük bir hatıra saklar, kutusunun dibinde koleksiyon büyür.
 - **Asla:** kimseye bilerek zarar vermez, kin tutmaz, konuşmaz.
+
+## Güncel yayın düzeni (öncekinin yerine)
+Uzun bölüm (3 dk): çarşamba + cumartesi. Mini (30-45 sn): pazartesi, salı, cuma. Perşembe ve pazar yayın yok. Ay sonu derleme.
+**1. hafta:** Pzt hapşırık · Sal ayna · **Çar Kurabiye Kalıbı (uzun; ördekler)** · Cum kapanmayan kapak · **Cmt Kuaför (uzun)**. Tüy yapışması 2. haftaya.
+Yayına başlama şartı: 2 uzun + 3 mini hazır.
