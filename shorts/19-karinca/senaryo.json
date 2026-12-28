@@ -1,0 +1,16 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+16%",
+  "muzik": {"bpm": 86, "kok": [33, 36, 31, 28], "tarz": "hayal"},
+  "sahneler": [
+    {"id": "kanca", "metin": "Karınca kadar güçlü olsan, neleri kaldırabilirdin?", "ara": 0.15},
+    {"id": "elli", "metin": "Yaprak kesen karınca, kendi ağırlığının elli katını taşıyabilir.", "ara": 0.15},
+    {"id": "araba", "metin": "Yetmiş kiloysan, bu üç buçuk ton eder. İki otomobili üst üste kaldırırdın!", "ara": 0.2},
+    {"id": "yuz", "metin": "Dokumacı karınca, baş aşağı dururken yüz katını tuttu. Sende bu, yedi ton. Koca bir fil!", "ara": 0.2},
+    {"id": "boyun", "metin": "Bir karınca türünün boynu ise, ağırlığının beş bin katına kadar dayandı. Sende, üç yüz elli ton. Yolcu dolu bir uçak!", "ara": 0.25},
+    {"id": "ama", "metin": "Peki karıncayı, senin boyuna büyütsek?", "ara": 0.15},
+    {"id": "kare", "metin": "Boyu iki yüz katına çıkınca, gücü kırk bin kat artar. Ama ağırlığı, sekiz milyon kat!", "ara": 0.2},
+    {"id": "cok", "metin": "Süper güç biter. Kendi bacakları bile, onu zor taşır.", "ara": 0.2},
+    {"id": "son", "metin": "Yani karınca, güçlü olduğu için küçük değil. Küçük olduğu için güçlü.", "ara": 0.3}
+  ]
+}

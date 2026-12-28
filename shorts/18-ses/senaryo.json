@@ -1,0 +1,17 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+18%",
+  "muzik": {"bpm": 86, "kok": [40, 36, 43, 38], "tarz": "hayal"},
+  "sahneler": [
+    {"id": "kanca", "metin": "Kendi sesini kayıttan dinledin. Bu ben miyim ya?", "ara": 0.12},
+    {"id": "kotu", "metin": "Kötü haber: Herkes seni, hep böyle duyuyor!", "ara": 0.15},
+    {"id": "hava", "metin": "Sesin, başkasına havadan gider. Telefona da öyle.", "ara": 0.1},
+    {"id": "kemik", "metin": "Ama sen kendini, bir de kafatasından duyarsın! Konuşunca kemiklerin titrer, ses doğrudan iç kulağına gider.", "ara": 0.15},
+    {"id": "kalin", "metin": "Kemik, kalın sesleri daha iyi taşır. Kendi kafanda, radyo spikeri gibisin!", "ara": 0.2, "filtre": "bass=g=11:f=170:w=0.8,lowpass=f=3000,volume=0.8"},
+    {"id": "ince", "metin": "Kayıtta o kalınlık yok. Geriye, bu kalıyor!", "ara": 0.2, "filtre": "highpass=f=520,highpass=f=420,lowpass=f=3800,volume=1.8"},
+    {"id": "dene", "metin": "İnanmadın mı? Kulaklarını tıka, ve konuş. Duyduğun o kalın ses, kemikten geliyor.", "ara": 0.15},
+    {"id": "iyi", "metin": "İyi haber: Bir deneyde insanlara, kendi sesleri gizlice dinletildi. Kendi seslerini, başkalarınınkinden daha çok beğendiler!", "ara": 0.15},
+    {"id": "son", "metin": "Yani sesin kötü değil. Sadece, alışık değilsin.", "ara": 0.15},
+    {"id": "dongu", "metin": "İnanmıyorsan, aç bir daha dinle:", "ara": 0.12}
+  ]
+}

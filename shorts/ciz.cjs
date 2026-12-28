@@ -5,7 +5,7 @@ const mime = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'applica
 const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f)) return r.writeHead(404).end(); r.writeHead(200, { 'content-type': mime[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 async function sayfa() {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('console', m => { if (m.type() === 'error') console.log(m.text()); }); p.on('pageerror', e => console.log('HATA', e.stack));
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('console', m => { if (m.type() === 'error' || mode === 'kare') console.log(m.text()); }); p.on('pageerror', e => { console.log('HATA', e.stack); process.exit(1); });
   await p.goto(`http://127.0.0.1:${srv.address().port}/${ep}/index.html`); await p.waitForFunction('window.hazir', null, { timeout: 120000 }); return [b, p];
 }
 srv.listen(0, '127.0.0.1', async () => {
