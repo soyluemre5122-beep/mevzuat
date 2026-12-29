@@ -5,8 +5,8 @@ import numpy as np
 from scipy.ndimage import gaussian_filter
 from skimage.measure import marching_cubes
 import fast_simplification as fs
-sys.argv = sys.argv[:1]; K = os.path.dirname(os.path.abspath(__file__))
-sp = importlib.util.spec_from_file_location("heykel", f"{K}/../19-karinca/heykel.py"); H = importlib.util.module_from_spec(sp); sp.loader.exec_module(H)
+K = os.path.dirname(os.path.abspath(__file__))
+_a, sys.argv = sys.argv, sys.argv[:1]; sp = importlib.util.spec_from_file_location("heykel", f"{K}/../19-karinca/heykel.py"); H = importlib.util.module_from_spec(sp); sp.loader.exec_module(H); sys.argv = _a
 Alan, smin, smax, rot, A = H.Alan, H.smin, H.smax, H.rot, np.array
 
 def ag(s, f, hedef):
@@ -98,4 +98,4 @@ def goril():
     P.append({'kalca': (-42, 0, 0), 'bel': (10, 0, 0), 'gogus': (22, 0, 0), 'boyun': (22, 0, 0), 'kafa': (22, 0, 6), **kol([(20, 0, 14), (-34, -10, 0), (10, 0, 0)], [(14, 0, 18), (-28, -10, 0), (10, 0, 0)]), 'Lbut': (-34, 0, 22), 'Rbut': (-34, 0, -22), 'Lbal': (44, 0, 0), 'Rbal': (44, 0, 0), 'Laya': (-4, 0, 0), 'Raya': (-4, 0, 0)})   # 16 bitkin oturuş
     P.append({**dik, 'gogus': (0, 38, 8), 'kafa': (20, 20, 0), **kol([(-20, 0, 70), (-40, 0, 0), (0, 0, 0)], [(-20, 0, 60), (-50, 0, 0), (0, 0, 0)])}); P.append({**dik, 'gogus': (0, -38, -8), 'kafa': (20, -20, 0), **kol([(-20, 0, 60), (-50, 0, 0), (0, 0, 0)], [(-20, 0, 70), (-40, 0, 0), (0, 0, 0)])})   # 17, 18 silkinme
     yaz('goril', s, f, B, P, (26000, 7000, 1500), .14)
-kedi(); goril()
+if __name__ == "__main__": kedi(); goril()

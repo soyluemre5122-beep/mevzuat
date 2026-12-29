@@ -19,8 +19,8 @@ export async function suru(ad, kap, malzeme, golgelendir) { // kap: LOD başına
     nokta(i, a, b, k, o, hedef) { const { v, n } = L[1].d, p = (a * n + i) * 6 + o, q = (b * n + i) * 6 + o; return hedef.set(v[p] + (v[q] - v[p]) * k, v[p + 1] + (v[q + 1] - v[p + 1]) * k, v[p + 2] + (v[q + 2] - v[p + 2]) * k); } };
   return R;
 }
-const G3 = `float hs(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
-const EGRI = k => `{vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);float h=${k};vec3 r1=cross(dy,normal),r2=cross(normal,dx);float dt=dot(dx,r1);vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);normal=normalize(abs(dt)*normal-g);}`;
+export const G3 = `float hs(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
+export const EGRI = k => `{vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);float h=${k};vec3 r1=cross(dy,normal),r2=cross(normal,dx);float dt=dot(dx,r1);vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);normal=normalize(abs(dt)*normal-g);}`;
 // aR: ana renk · aS: (desen 0 düz / 1 tekir / 2 beyazlı, göz tonu, rastgele)
 export const KEDI = { ust: G3 + 'float ozel;', renk: `vec3 p=vRst;float ax=abs(p.x);vec3 c=vRk;ozel=0.;float kl=ns(p*vec3(420.,420.,150.)+vRs.z*40.);
 if(vRs.x>.5&&vRs.x<1.5){float s=sin(p.z*105.+ns(p*26.+vRs.z*9.)*5.+p.y*16.);float y=smoothstep(.05,.7,s)*smoothstep(.10,.2,p.y+.04);if(p.z>.19)y=smoothstep(.2,.8,sin(ax*230.))*smoothstep(.345,.36,p.y);if(p.y<.18)y=smoothstep(.2,.8,sin(p.y*150.))*.7;c=mix(c,c*.26,y*.85);}

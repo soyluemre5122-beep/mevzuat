@@ -61,6 +61,9 @@ if "efektler" in M:   # genel biçim: bölüm kendi efekt listesini verir
         elif k == "marti":   # martı çığlığı; f: perde çarpanı
             q = e.get("f", 1)
             for i, L in enumerate((.34, .2, .2)): x = tt(L); u = x / L; f0 = q * (720 + 620 * np.sin(np.pi * u ** .6) - 180 * u); ph = 2 * np.pi * np.cumsum(f0) / SR; add(fx, sum(np.sin(ph * n + .6 * np.sin(ph * .5)) / n ** .9 for n in range(1, 6)) * np.maximum(0, np.sin(np.pi * u)) ** .5, t + (0, .4, .66)[i], g)
+        elif k == "kukre":   # yırtıcı kükremesi: düzensiz gırtlak darbeleri + boğaz rezonansı; f: perde çarpanı
+            q = e.get("f", 1); x = tt(d); u = x / d; tit = np.interp(x, np.arange(0, d + .05, .02), rng.standard_normal(len(np.arange(0, d + .05, .02)))); f0 = q * (62 + 46 * np.sin(np.pi * u ** .55) + 7 * tit); ph = np.cumsum(f0) / SR; dar = (1 - ph % 1) ** 5 * (1 + .5 * np.sin(np.pi * ph)); y = dar - dar.mean() + .55 * noise(d) * (.25 + dar)
+            y = band(y, 130 * q, 620 * q) * 1.5 + band(y, 700 * q, 1500 * q) * .9 + band(y, 45, 140) * 1.1 + band(y, 2200, 5200) * .25; y = np.tanh(y * 2.6); z = np.minimum(1, u / .12) * np.clip((1 - u) / .45, 0, 1) ** 1.2; add(fx, y * z * .8, t, g); add(fx, band(y * z, 60, 700) * .35, t + .16, g); add(fx, band(y * z, 60, 500) * .2, t + .37, g)
         elif k == "duduk": x = tt(d); add(fx, sum(np.sin(2 * np.pi * h * x) * a for h, a in ((98, 1), (147, .7), (196, .5), (294, .3), (392, .15))) * np.minimum(1, np.minimum(x / .12, (d - x) / .3)), t, g)
         elif k == "mir": x = tt(d); add(fx, band(noise(d), 60, 480) * (.5 + .5 * np.sin(2 * np.pi * 25 * x)) ** 2 * (.7 + .3 * np.sin(2 * np.pi * .8 * x)) * np.minimum(1, np.minimum(x, d - x) / .15 + 1e-6) * 2.2, t, g)
         elif k == "baloncuk": x = tt(.09); add(fx, np.sin(2 * np.pi * (420 * x + 5200 * x ** 2)) * np.exp(-x * 32) * np.minimum(1, x / .003), t, g)

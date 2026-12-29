@@ -62,6 +62,7 @@ export function ciz(t) {
   const N = ayar.n, p0 = camera.position.clone(), q0 = camera.quaternion.clone(), X = V(1, 0, 0).applyQuaternion(q0), Y = V(0, 1, 0).applyQuaternion(q0), F = p0.clone().addScaledVector(V(0, 0, -1).applyQuaternion(q0), ayar.odak), m = new THREE.Matrix4();
   renderer.setClearColor(0, 1); renderer.setRenderTarget(top); renderer.clear();
   for (let i = 1; i <= N; i++) {
+    if (ayar.alt) ayar.alt((i - .5) / N); // hareket bulanıklığı: sahne alt örneğin zamanına taşınır
     const r = Math.sqrt(hal(i, 2)) * ayar.diyafram, a = hal(i, 3) * 6.2832;
     camera.position.copy(p0).addScaledVector(X, r * Math.cos(a)).addScaledVector(Y, r * Math.sin(a)); camera.quaternion.setFromRotationMatrix(m.lookAt(camera.position, F, Y)); camera.setViewOffset(RW, RH, hal(i, 5) - .5, hal(i, 7) - .5, RW, RH); camera.updateMatrixWorld(true);
     for (const L of isik) L.o.position.set(L.p.x + (hal(i, 3) - .5) * 2 * L.r, L.p.y + (hal(i, 5) - .5) * 2 * L.r, L.p.z + (hal(i, 7) - .5) * 2 * L.r);

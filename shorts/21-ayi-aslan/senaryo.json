@@ -1,0 +1,16 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+15%",
+  "muzik": {"bpm": 112, "kok": [33, 29, 31, 28]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Bin ayı, bin aslana karşı! Kim kazanır?", "ara": 0.2},
+    {"id": "kilo", "metin": "Bir ayı, iki yüz elli kilo. Aslan ise, yüz doksan.", "ara": 0.15},
+    {"id": "suru", "metin": "Ama aslan sürüyle avlanır. Ayı, tek başına.", "ara": 0.2},
+    {"id": "ilk", "metin": "Simülasyonu başlattık. İki dalga, tam ortada çarpışıyor!", "ara": 0.35},
+    {"id": "orta", "metin": "Aslanlar kalabalık saldırıyor. Ama ayının pençesi, daha ağır!", "ara": 0.3},
+    {"id": "sonuc", "metin": "Farklı varsayımlarla, yüz kez denedik. Ayılar altmış sekiz, aslanlar otuz iki kez kazandı!", "ara": 0.2},
+    {"id": "neden", "metin": "Farkı yaratan kilo. Ayılar hafif olunca, aslanlar öne geçti.", "ara": 0.25},
+    {"id": "gercek", "metin": "Peki gerçekte? Aslan, günün yirmi saate yakınını dinlenerek geçirir.", "ara": 0.25},
+    {"id": "son", "metin": "Savaş iptal!", "ara": 1.0}
+  ]
+}
