@@ -20,3 +20,9 @@ Sahne, altyazı ve efekt zamanları seslendirmeden otomatik türetilir; metin de
 - `model/insan.glb`: open-anatomy-3d (npm), CC BY 4.0. Video açıklamasına kaynak yazılmalı (`model/ATTRIBUTION.md`).
 - `model/araba.glb` (depoda yok, 12 MB): Khronos glTF-Sample-Assets `CarConcept`, CC BY 4.0.
 - Karınca, fil, uçak: `python3 19-karinca/heykel.py karinca fil ucak` (numpy, scipy, scikit-image, fast-simplification).
+
+## 20: 100 goril ve 5000 kedi (simülasyon)
+
+- `sim.js`: her hayvanın ayrı hareket ettiği simülasyon. `node 20-goril-kedi/dene.mjs 0 100` 100 denemeyi çalıştırır; sonuçlar `denemeler.jsonl` (100/100 kedi). Dayanıklılık, darbe gücü, pes etme, tırmanma ve yük değerleri ölçüm değil, `ARALIK` içindeki varsayımlardır; aralıklar değişirse sonuç da değişebilir.
+- `hayvan.py`: kedi ve goril modelleri ile pozları -> `model/{kedi,goril}{0,1,2}.bin` (depoda yok, çizimden önce çalıştırın).
+- `surum.js`: poz dokusuyla tek çizimde binlerce hayvan. Videoda 10. deneme oynar.

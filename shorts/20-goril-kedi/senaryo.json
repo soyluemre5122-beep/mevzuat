@@ -1,0 +1,16 @@
+{
+  "ses": "tr-TR-AhmetNeural",
+  "hiz": "+16%",
+  "muzik": {"bpm": 124, "kok": [33, 29, 36, 31]},
+  "sahneler": [
+    {"id": "kanca", "metin": "Yüz goril, beş bin kediye karşı! Kim kazanır?", "ara": 0.15},
+    {"id": "kilo", "metin": "Goriller toplam on altı ton. Kediler, yirmi iki buçuk ton!", "ara": 0.12},
+    {"id": "pay", "metin": "Goril başına, elli kedi düşüyor.", "ara": 0.2},
+    {"id": "ilk", "metin": "Simülasyonu başlattık. İlk anda goriller, önüne geleni savuruyor!", "ara": 0.35},
+    {"id": "tirman", "metin": "Kediler hızla azalıyor. Ama sırtlarına tırmanıp, gorilleri yoruyorlar!", "ara": 0.2},
+    {"id": "cokus", "metin": "Ve goriller, birer birer oturup kalıyor.", "ara": 0.25},
+    {"id": "sonuc", "metin": "Farklı varsayımlarla, yüz kez denedik. Yüzünde de kediler kazandı!", "ara": 0.25},
+    {"id": "gercek", "metin": "Peki gerçekte? Kedi sürü hâlinde savaşmaz. Büyük ihtimalle ilk kükremede, hepsi kaçardı!", "ara": 0.35},
+    {"id": "son", "metin": "Biri hariç.", "ara": 0.9}
+  ]
+}
